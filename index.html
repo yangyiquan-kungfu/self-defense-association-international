@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Yangyiquan Kung Fu — Self Defense Association</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#0f0f0f;--bg3:#141414;
+  --red:#8b0000;--red2:#b00000;--redglow:rgba(139,0,0,.22);
+  --gold:#c5a059;--gold2:#d4b06a;--gold3:#9a7a3e;--goldglow:rgba(197,160,89,.16);
+  --txt:#d8d0c0;--txtd:#7a7060;--txtb:#ede5d0;
+  --bdr:rgba(197,160,89,.14);--bdrr:rgba(139,0,0,.28);
+  --hh:64px;
+  --ff:'Cinzel',serif;--ffr:'Rajdhani',sans-serif;--ffc:'Crimson Text',serif;--ffz:'Ma Shan Zheng',cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--ffr);font-size:16px;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold3)}
+
+/* ── LOGO CIRCLE (removes black bg) ── */
+.logo-circle{
+  border-radius:50%;
+  overflow:hidden;
+  background:transparent;
+  display:block;
+  flex-shrink:0;
+}
+/* mix-blend-mode:multiply removes black background from logo */
+.logo-circle img{
+  width:100%;height:100%;
+  object-fit:cover;
+  mix-blend-mode:multiply;
+  border-radius:50%;
+}
+/* For dark backgrounds we use screen mode instead */
+.logo-circle-dark img{ mix-blend-mode:screen; }
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;
+  background:#000;
+  z-index:9999;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:18px;
+  opacity:1;
+  transition:opacity .9s ease;
+}
+#splash.fade{opacity:0;pointer-events:none}
+#splash.gone{display:none}
+.splash-logo-wrap{
+  width:180px;height:180px;
+  border-radius:50%;
+  border:2px solid var(--gold3);
+  overflow:hidden;
+  background:#1a1100;
+  display:flex;align-items:center;justify-content:center;
+  animation:pulseGold 2s ease-in-out infinite;
+}
+.splash-logo-wrap img{
+  width:100%;height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+#splash-title{
+  font-family:var(--ff);
+  font-size:clamp(14px,4vw,24px);
+  font-weight:900;
+  letter-spacing:5px;
+  color:var(--gold);
+  text-transform:uppercase;
+  text-align:center;
+  padding:0 16px;
+}
+#splash-zh{
+  font-family:var(--ffz);
+  font-size:clamp(28px,8vw,54px);
+  color:var(--gold3);
+  text-align:center;
+}
+#splash-bar{
+  width:130px;height:2px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--gold3);
+  overflow:hidden;
+}
+#splash-prog{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width 2.5s cubic-bezier(.4,0,.2,1);
+}
+@keyframes pulseGold{
+  0%,100%{box-shadow:0 0 0 0 rgba(197,160,89,.2)}
+  50%{box-shadow:0 0 24px 6px rgba(197,160,89,.1)}
+}
+
+/* ── HEADER ── */
+#hdr{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--hh);
+  background:rgba(10,10,10,.96);
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  z-index:1000;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+#hdr::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold3),var(--red),var(--gold3),transparent);
+  opacity:.4;
+}
+.hdr-logo{
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;text-decoration:none;
+}
+.hdr-logo-img-wrap{
+  width:40px;height:40px;
+  border-radius:50%;
+  border:1.5px solid var(--gold3);
+  overflow:hidden;
+  background:#1a1100;
+  flex-shrink:0;
+  transition:box-shadow .3s;
+}
+.hdr-logo-img-wrap img{
+  width:100%;height:100%;
+  object-fit:cover;border-radius:50%;
+}
+.hdr-logo:hover .hdr-logo-img-wrap{box-shadow:0 0 12px var(--goldglow)}
+.hdr-logo-txt{display:flex;flex-direction:column}
+.hdr-logo-main{
+  font-family:var(--ff);font-size:10px;font-weight:700;
+  letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;line-height:1;
+}
+.hdr-logo-sub{font-size:8px;letter-spacing:2px;color:var(--txtd);text-transform:uppercase}
+.hdr-btn{
+  background:none;
+  border:1px solid var(--bdr);
+  color:var(--gold);
+  font-family:var(--ff);font-size:9px;font-weight:700;
+  letter-spacing:3px;padding:8px 14px;
+  cursor:pointer;text-transform:uppercase;
+  transition:all .2s;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.hdr-btn:hover,
+.hdr-btn:active{background:var(--redglow);border-color:var(--red);color:var(--gold2)}
+
+/* ── NAV PANEL ── */
+#nav{
+  position:fixed;top:var(--hh);right:0;
+  width:min(288px,90vw);
+  height:calc(100dvh - var(--hh));
+  background:rgba(8,8,8,.99);
+  border-left:1px solid var(--bdr);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  z-index:999;
+  transform:translateX(100%);
+  transition:transform .36s cubic-bezier(.77,0,.175,1);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+#nav.open{transform:translateX(0)}
+.nc{border-bottom:1px solid var(--bdr)}
+.nc-btn{
+  width:100%;background:none;border:none;
+  color:var(--gold);
+  font-family:var(--ff);font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:15px 18px;text-align:left;
+  cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.nc-btn:hover,.nc-btn:active{background:rgba(197,160,89,.05)}
+.arr{font-size:9px;color:var(--red);transition:transform .3s;margin-left:6px;flex-shrink:0}
+.nc.open .arr{transform:rotate(90deg)}
+.ni-list{max-height:0;overflow:hidden;transition:max-height .36s ease}
+.nc.open .ni-list{max-height:500px}
+.ni{
+  display:block;padding:11px 18px 11px 30px;
+  color:var(--txt);font-size:13px;letter-spacing:.5px;
+  border-left:2px solid transparent;
+  transition:all .2s;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.ni:hover,.ni:active{
+  color:var(--gold2);border-left-color:var(--red);
+  background:rgba(139,0,0,.07);padding-left:34px;
+}
+
+main{padding-top:var(--hh)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  text-align:center;padding:80px 20px 60px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 42%,rgba(139,0,0,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 90% 50% at 50% 100%,rgba(197,160,89,.05) 0%,transparent 60%),
+    #0a0a0a;
+  z-index:0;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(197,160,89,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(197,160,89,.035) 1px,transparent 1px);
+  background-size:55px 55px;z-index:0;
+}
+.hero-c{position:relative;z-index:2;max-width:820px;width:100%}
+.hero-tag{
+  display:inline-block;font-size:9px;font-weight:700;
+  letter-spacing:5px;color:var(--red2);text-transform:uppercase;
+  border:1px solid var(--bdrr);padding:5px 15px;margin-bottom:28px;
+  animation:fdU .9s ease both;
+}
+.hero-zh{
+  font-family:var(--ffz);
+  font-size:clamp(52px,13vw,108px);
+  color:transparent;
+  background:linear-gradient(135deg,var(--gold3),var(--gold2),var(--gold3));
+  -webkit-background-clip:text;background-clip:text;
+  line-height:1;margin-bottom:10px;
+  animation:fdU .9s .12s ease both;
+  filter:drop-shadow(0 0 24px rgba(197,160,89,.24));
+}
+.hero-t1{
+  font-family:var(--ff);
+  font-size:clamp(18px,4.5vw,40px);
+  font-weight:900;letter-spacing:6px;
+  color:var(--txtb);text-transform:uppercase;
+  margin-bottom:4px;
+  animation:fdU .9s .22s ease both;
+}
+.hero-t2{
+  font-family:var(--ff);
+  font-size:clamp(9px,1.8vw,12px);
+  font-weight:400;letter-spacing:4px;
+  color:var(--gold3);text-transform:uppercase;
+  margin-bottom:24px;
+  animation:fdU .9s .32s ease both;
+}
+.hero-div{
+  display:flex;align-items:center;gap:12px;
+  justify-content:center;margin:16px auto;
+  animation:fd 1.4s .48s ease both;
+}
+.hdl{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold3))}
+.hdr2{width:60px;height:1px;background:linear-gradient(90deg,var(--gold3),transparent)}
+.hds{font-family:var(--ffz);font-size:16px;color:var(--red)}
+.hero-ql{
+  font-family:var(--ffc);font-style:italic;
+  font-size:clamp(13px,2.2vw,18px);
+  color:var(--txtd);max-width:540px;
+  margin:0 auto 36px;
+  animation:fdU .9s .52s ease both;
+}
+.hero-founder{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--bdr);border-left:3px solid var(--red);
+  padding:12px 18px;max-width:460px;margin:0 auto;
+  animation:fdU .9s .62s ease both;text-align:left;
+}
+.hero-photo{
+  width:52px;height:52px;border-radius:50%;
+  object-fit:cover;object-position:top;
+  border:2px solid var(--gold3);flex-shrink:0;
+  background:#1a1100;
+}
+.hero-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.hero-fn small{display:block;font-size:9px;letter-spacing:3px;color:var(--txtd);text-transform:uppercase;margin-bottom:3px}
+.hero-fn strong{display:block;font-family:var(--ff);font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.hero-fn em{display:block;font-family:var(--ffc);font-style:italic;font-size:11px;color:var(--txtd)}
+.scroll-hint{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  animation:fd 2s 1.5s ease both;
+}
+.scroll-hint span{font-size:8px;letter-spacing:4px;color:var(--txtd);text-transform:uppercase}
+.scroll-line{width:1px;height:32px;background:linear-gradient(var(--gold3),transparent);animation:spulse 2s ease-in-out infinite}
+
+/* ── SECTIONS ── */
+.sec{padding:80px 20px;max-width:1060px;margin:0 auto}
+.sf{padding:80px 0}
+.sfi{max-width:1060px;margin:0 auto;padding:0 20px}
+.sh{margin-bottom:46px}
+.st{display:inline-block;font-size:8px;font-weight:700;letter-spacing:5px;color:var(--red2);text-transform:uppercase;margin-bottom:9px}
+.sh h2{font-family:var(--ff);font-size:clamp(19px,3.5vw,35px);font-weight:900;letter-spacing:4px;color:var(--txtb);text-transform:uppercase;line-height:1.2;margin-bottom:5px}
+.sh-zh{font-family:var(--ffz);font-size:24px;color:var(--gold3);margin-bottom:7px}
+.sh-rule{width:50px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold3));margin-top:12px}
+
+/* ── BIOGRAPHY ── */
+.bio-grid{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start}
+.bio-pcol{position:sticky;top:calc(var(--hh)+16px);display:flex;flex-direction:column;gap:14px}
+.bio-portrait{
+  width:100%;aspect-ratio:.85;
+  object-fit:cover;object-position:top center;
+  border:1px solid var(--bdr);border-bottom:3px solid var(--red);
+  filter:sepia(7%) contrast(1.04);
+}
+.bio-card{background:var(--bg3);border:1px solid var(--bdr);border-left:3px solid var(--gold3);padding:16px}
+.bcr{margin-bottom:9px}.bcr:last-child{margin-bottom:0}
+.bclbl{font-size:8px;letter-spacing:4px;color:var(--txtd);text-transform:uppercase;display:block;margin-bottom:2px}
+.bcval{font-family:var(--ff);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.bcval.zh{font-family:var(--ffz);font-size:17px}
+.bio-blk{margin-bottom:30px;padding-bottom:30px;border-bottom:1px solid var(--bdr)}
+.bio-blk:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.bio-blk h3{
+  font-family:var(--ff);font-size:9px;font-weight:700;letter-spacing:3px;
+  color:var(--red2);text-transform:uppercase;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.bio-blk h3::after{content:'';flex:1;height:1px;background:var(--bdrr)}
+.bio-blk p{font-family:var(--ffc);font-size:15px;color:var(--txt);line-height:1.85;margin-bottom:9px}
+.bio-blk p:last-child{margin-bottom:0}
+.tl{list-style:none;display:flex;flex-direction:column;gap:12px}
+.tl li{display:flex;gap:12px;align-items:flex-start}
+.tl-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:7px;box-shadow:0 0 5px var(--redglow)}
+.tl-t{font-family:var(--ff);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.8px;margin-bottom:2px}
+.tl-n{font-size:12px;color:var(--txtd);line-height:1.5}
+.badge{display:inline-block;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:2px 6px;background:var(--redglow);border:1px solid var(--bdrr);color:var(--red2);margin-left:5px;vertical-align:middle}
+
+/* CALLI */
+.calli-wrap{border:1px solid var(--bdr);overflow:hidden;margin:18px 0}
+.calli-wrap img{width:100%;filter:sepia(12%) brightness(.86)}
+.calli-cap{background:var(--bg3);padding:8px 14px;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center}
+.calli-zh{font-family:var(--ffz);font-size:14px;color:var(--gold3)}
+.calli-en{font-size:8px;letter-spacing:2px;color:var(--txtd);text-transform:uppercase}
+
+/* ETYM */
+.etym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--bdr);margin-bottom:36px}
+.etym-card{padding:26px 16px;background:var(--bg2);text-align:center;border-right:1px solid var(--bdr);transition:background .3s}
+.etym-card:last-child{border-right:none}
+.etym-card:hover{background:var(--bg3)}
+.ec-ch{font-family:var(--ffz);font-size:50px;color:var(--gold);display:block;margin-bottom:5px;filter:drop-shadow(0 0 10px rgba(197,160,89,.2))}
+.ec-py{font-family:var(--ff);font-size:10px;color:var(--red2);letter-spacing:3px;display:block;margin-bottom:5px}
+.ec-m{font-family:var(--ffc);font-size:13px;font-style:italic;color:var(--txt);line-height:1.6}
+
+/* QUOTE BLOCK */
+.qb{background:var(--bg2);border:1px solid var(--bdr);border-left:4px solid var(--red);padding:24px 28px;margin:26px 0}
+.qb q{font-family:var(--ffc);font-style:italic;font-size:16px;color:var(--txtb);line-height:1.7;display:block;margin-bottom:8px}
+.qb cite{font-size:9px;letter-spacing:3px;color:var(--txtd);text-transform:uppercase}
+
+/* VIRTUES */
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.vc{background:var(--bg2);border:1px solid var(--bdr);border-top:3px solid var(--red);padding:22px 18px;transition:transform .3s,box-shadow .3s}
+.vc:hover{transform:translateY(-4px);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.vc-n{font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:4px;color:var(--red2);margin-bottom:6px}
+.vc-zh{font-family:var(--ffz);font-size:27px;color:var(--gold3);margin-bottom:3px}
+.vc-name{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.vc-d{font-family:var(--ffc);font-size:13px;font-style:italic;color:var(--txt);line-height:1.65}
+
+/* NEI GONG */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.pt{background:var(--bg2);border:1px solid var(--bdr);padding:22px}
+.pt-lbl{font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:4px;color:var(--red2);text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--bdrr)}
+.pi{display:flex;gap:11px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.pi:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pi-zh{font-family:var(--ffz);font-size:22px;color:var(--gold3);width:32px;flex-shrink:0;line-height:1}
+.pi-name{font-family:var(--ff);font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.8px;margin-bottom:1px}
+.pi-d{font-size:11px;color:var(--txtd);line-height:1.5}
+
+/* COMBAT TACTICS */
+.tactic-list{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.tactic{background:var(--bg2);border:1px solid var(--bdr);border-left:3px solid var(--gold3);padding:18px 20px}
+.tactic-title{font-family:var(--ff);font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2px;margin-bottom:6px}
+.tactic-body{font-family:var(--ffc);font-size:14px;font-style:italic;color:var(--txt);line-height:1.7}
+
+/* ARSENAL */
+.aq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px}
+.aq{background:var(--bg2);border:1px solid var(--bdr);border-top:2px solid var(--gold3);padding:18px}
+.aq-lbl{font-size:8px;letter-spacing:4px;color:var(--txtd);text-transform:uppercase;margin-bottom:3px}
+.aq-zh{font-family:var(--ffz);font-size:24px;color:var(--gold3);margin-bottom:2px}
+.aq-name{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--gold);letter-spacing:2px;margin-bottom:7px}
+.aq-d{font-family:var(--ffc);font-style:italic;font-size:13px;color:var(--txt)}
+
+/* TECHNIQUES */
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tc{background:var(--bg2);border:1px solid var(--bdr);border-left:3px solid var(--red);padding:16px;cursor:pointer;transition:all .22s}
+.tc:hover,.tc:active{border-left-color:var(--gold3);background:var(--bg3);transform:translateX(3px)}
+.tc-id{font-size:8px;letter-spacing:3px;color:var(--red2);margin-bottom:4px}
+.tc-en{font-family:var(--ff);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.8px;margin-bottom:2px}
+.tc-zh{font-family:var(--ffz);font-size:16px;color:var(--gold3);margin-bottom:4px}
+.tc-cat{font-size:8px;letter-spacing:2px;color:var(--txtd);text-transform:uppercase}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-bg.on{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg2);border:1px solid var(--bdr);border-top:3px solid var(--red);max-width:640px;width:100%;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:30px;transform:translateY(14px);transition:transform .25s;position:relative}
+.modal-bg.on .modal-box{transform:translateY(0)}
+.mx{position:absolute;top:12px;right:15px;background:none;border:1px solid var(--bdr);color:var(--gold3);width:28px;height:28px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.mx:hover,.mx:active{border-color:var(--red);color:var(--gold)}
+.m-id{font-size:8px;letter-spacing:4px;color:var(--red2);margin-bottom:5px}
+.m-zh{font-family:var(--ffz);font-size:34px;color:var(--gold3);margin-bottom:2px}
+.m-en{font-family:var(--ff);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:2px;margin-bottom:18px}
+.ms h4{font-size:8px;letter-spacing:4px;color:var(--txtd);text-transform:uppercase;margin-bottom:6px;margin-top:14px}
+.ms p{font-family:var(--ffc);font-size:14px;color:var(--txt);line-height:1.8}
+
+/* DAO ZHILIAO */
+.dao-intro{display:grid;grid-template-columns:1fr 2.2fr;gap:28px;align-items:start;margin-bottom:36px}
+.dao-zh-blk{text-align:center;padding:28px 16px;background:var(--bg2);border:1px solid var(--bdr);border-bottom:3px solid var(--red)}
+.dao-ch{font-family:var(--ffz);font-size:68px;color:var(--gold);line-height:1;display:block}
+.dao-py{font-family:var(--ff);font-size:12px;color:var(--red2);letter-spacing:3px;display:block;margin-top:6px}
+.dao-tr{font-family:var(--ffc);font-style:italic;font-size:11px;color:var(--txtd);display:block;margin-top:3px}
+.dao-text p{font-family:var(--ffc);font-size:15px;color:var(--txt);line-height:1.9;margin-bottom:12px}
+.ftt{width:100%;border-collapse:collapse;margin-top:20px;font-size:12px}
+.ftt th{font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:3px;color:var(--gold3);text-align:left;padding:10px 12px;background:var(--bg3);border-bottom:1px solid var(--bdr)}
+.ftt td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--txt);vertical-align:top}
+.ftt tr:hover td{background:rgba(197,160,89,.03)}
+.fn2{font-family:var(--ff);font-size:11px;color:var(--gold);font-weight:700;white-space:nowrap}
+.ff3{color:var(--txtd);font-family:var(--ffc);font-style:italic;font-size:13px}
+.eff{color:var(--red2);font-family:var(--ff);font-size:10px;font-weight:700}
+
+/* MEDIA (no embeds, just links) */
+.media-links{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+.media-link-card{
+  background:var(--bg2);
+  border:1px solid var(--bdr);border-left:3px solid var(--red);
+  padding:20px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;text-decoration:none;
+  transition:all .22s;
+}
+.media-link-card:hover,.media-link-card:active{
+  border-left-color:var(--gold3);
+  background:var(--bg3);
+}
+.media-link-info{}
+.media-link-platform{font-size:8px;letter-spacing:3px;color:var(--red2);text-transform:uppercase;margin-bottom:4px}
+.media-link-name{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.media-link-desc{font-size:12px;color:var(--txtd);margin-top:3px}
+.media-link-arrow{font-size:18px;color:var(--gold3);flex-shrink:0}
+
+/* BOOKS */
+.bk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.bk{
+  background:var(--bg2);border:1px solid var(--bdr);
+  padding:24px 16px;text-align:center;
+  transition:all .3s;position:relative;overflow:hidden;
+  text-decoration:none;display:block;
+}
+.bk::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold3))}
+.bk:hover,.bk:active{transform:translateY(-5px);box-shadow:0 18px 48px rgba(0,0,0,.44);border-color:var(--gold3)}
+.bk-n{font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:4px;color:var(--red2);margin-bottom:14px}
+.bk-icon{font-family:var(--ffz);font-size:40px;color:var(--gold3);display:block;margin-bottom:12px}
+.bk-title{font-family:var(--ff);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.8px;line-height:1.4;margin-bottom:5px}
+.bk-sub{font-size:9px;color:var(--txtd);margin-bottom:18px;letter-spacing:1px}
+.bk-btn{
+  display:inline-block;font-family:var(--ff);font-size:8px;font-weight:700;
+  letter-spacing:3px;color:var(--gold);border:1px solid var(--gold3);
+  padding:8px 16px;text-transform:uppercase;
+}
+
+/* MANIFESTO */
+.mani-wrap{text-align:center;padding:80px 0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(139,0,0,.08) 0%,transparent 70%),var(--bg)}
+.mani-inner{max-width:780px;margin:0 auto;padding:0 20px}
+.mani-seal-wrap{
+  width:100px;height:100px;border-radius:50%;
+  border:2px solid var(--gold3);
+  margin:0 auto 28px;
+  overflow:hidden;background:#1a1100;
+  box-shadow:0 0 30px rgba(197,160,89,.12);
+}
+.mani-seal-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.mani-pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0;text-align:left}
+.pp{background:var(--bg2);border:1px solid var(--bdr);border-left:3px solid var(--red);padding:16px 18px}
+.pp-n{font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:4px;color:var(--red2);margin-bottom:5px}
+.pp-t{font-family:var(--ff);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:5px}
+.pp-d{font-family:var(--ffc);font-style:italic;font-size:13px;color:var(--txtd);line-height:1.6}
+.mani-sym{font-family:var(--ffz);font-size:40px;color:var(--gold3);display:block;margin:22px 0;filter:drop-shadow(0 0 14px rgba(197,160,89,.16))}
+.mani-ax{font-family:var(--ffc);font-style:italic;font-size:clamp(15px,2.8vw,20px);color:var(--txtb);line-height:1.55;margin-bottom:6px}
+.mani-at{font-size:9px;letter-spacing:3px;color:var(--txtd);text-transform:uppercase;margin-bottom:36px}
+.mani-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--bdr);padding:40px 20px;text-align:center}
+.ft-logo-wrap{width:68px;height:68px;border-radius:50%;margin:0 auto 14px;border:1.5px solid var(--gold3);overflow:hidden;background:#1a1100;box-shadow:0 0 16px rgba(197,160,89,.1)}
+.ft-logo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ft-name{font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:4px;color:var(--txtd);text-transform:uppercase;margin-bottom:5px}
+.ft-sub{font-size:8px;letter-spacing:3px;color:var(--txtd);opacity:.5;text-transform:uppercase;margin-bottom:14px}
+.ft-zh{font-family:var(--ffz);font-size:18px;color:var(--gold3);margin-bottom:5px}
+.ft-rule{width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold3),transparent);margin:14px auto}
+.ft-copy{font-size:8px;color:var(--txtd);opacity:.35;letter-spacing:2px}
+
+/* BTN */
+.btn{display:inline-block;font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:3px;color:var(--gold);text-decoration:none;border:1px solid var(--gold3);padding:9px 18px;text-transform:uppercase;transition:all .2s}
+.btn:hover,.btn:active{background:var(--goldglow);border-color:var(--gold);color:var(--gold2)}
+.btn-r{color:var(--red2);border-color:var(--bdrr)}
+.btn-r:hover,.btn-r:active{background:var(--redglow);border-color:var(--red2);color:#fff}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+
+/* ANIMS */
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes fdU{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── RESPONSIVE MOBILE ── */
+@media(max-width:800px){
+  .bio-grid{grid-template-columns:1fr}
+  .bio-pcol{position:static;flex-direction:row;align-items:flex-start;gap:12px}
+  .bio-portrait{width:140px;flex-shrink:0;aspect-ratio:.85}
+  .bio-card{flex:1}
+  .pg{grid-template-columns:1fr}
+  .etym-grid{grid-template-columns:1fr}
+  .vg{grid-template-columns:1fr}
+  .aq-grid{grid-template-columns:1fr}
+  .bk-grid{grid-template-columns:1fr}
+  .mani-pillars{grid-template-columns:1fr}
+  .dao-intro{grid-template-columns:1fr}
+  .hdr-logo-txt{display:none}
+  #nav{width:100vw;border-left:none}
+  .ftt{font-size:11px}
+  .ftt th,.ftt td{padding:8px 8px}
+}
+@media(max-width:520px){
+  .tc-grid{grid-template-columns:1fr}
+  .bk-grid{grid-template-columns:1fr}
+  .bio-pcol{flex-direction:column}
+  .bio-portrait{width:100%;max-height:260px;object-position:top}
+  .hero-founder{flex-direction:column;text-align:center}
+  .mani-btns{flex-direction:column;align-items:center}
+}
+@media(min-width:1200px){
+  .sec,.sfi{max-width:1100px}
+  .bio-grid{grid-template-columns:300px 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SPLASH ═══ -->
+<div id="splash">
+  <div class="splash-logo-wrap">
+    <img id="splash-logo" src="" alt="Yangyiquan Kung Fu">
+  </div>
+  <div id="splash-title">Yangyiquan Kung Fu</div>
+  <div id="splash-zh">阳意拳法</div>
+  <div id="splash-bar"><div id="splash-prog"></div></div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header id="hdr">
+  <a class="hdr-logo" onclick="goTop()" href="#" aria-label="Back to top">
+    <div class="hdr-logo-img-wrap">
+      <img id="hdr-logo-img" src="" alt="Logo">
+    </div>
+    <div class="hdr-logo-txt">
+      <span class="hdr-logo-main">Yangyiquan</span>
+      <span class="hdr-logo-sub">Self Defense Association</span>
+    </div>
+  </a>
+  <button class="hdr-btn" id="menu-btn" onclick="toggleNav()" aria-label="Toggle menu">☰ &nbsp;Index</button>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nc" id="c0">
+    <button class="nc-btn" onclick="tCat('c0')">I — Identity &amp; Origins<span class="arr">▶</span></button>
+    <div class="ni-list">
+      <span class="ni" onclick="goS('hero')">Introduction</span>
+      <span class="ni" onclick="goS('biography')">Founder Biography</span>
+      <span class="ni" onclick="goS('lineage')">Martial Lineage</span>
+    </div>
+  </div>
+  <div class="nc" id="c1">
+    <button class="nc-btn" onclick="tCat('c1')">II — Philosophy &amp; Nei Gong<span class="arr">▶</span></button>
+    <div class="ni-list">
+      <span class="ni" onclick="goS('etymology')">Etymology 阳意拳</span>
+      <span class="ni" onclick="goS('virtues')">Three Supreme Virtues</span>
+      <span class="ni" onclick="goS('neigong')">9 Internal Powers</span>
+    </div>
+  </div>
+  <div class="nc" id="c2">
+    <button class="nc-btn" onclick="tCat('c2')">III — Combat Tactics<span class="arr">▶</span></button>
+    <div class="ni-list">
+      <span class="ni" onclick="goS('tactics')">War Psychology</span>
+      <span class="ni" onclick="goS('arsenal')">Physical Arsenal</span>
+      <span class="ni" onclick="goS('techniques')">Dragon Techniques</span>
+    </div>
+  </div>
+  <div class="nc" id="c3">
+    <button class="nc-btn" onclick="tCat('c3')">IV — Dao Zhiliao<span class="arr">▶</span></button>
+    <div class="ni-list">
+      <span class="ni" onclick="goS('dao')">Martial Medicine</span>
+      <span class="ni" onclick="goS('dao')">Dit Da Jow Formulations</span>
+    </div>
+  </div>
+  <div class="nc" id="c4">
+    <button class="nc-btn" onclick="tCat('c4')">V — Media &amp; Literature<span class="arr">▶</span></button>
+    <div class="ni-list">
+      <span class="ni" onclick="goS('media')">Videos</span>
+      <span class="ni" onclick="goS('literature')">Published Works</span>
+    </div>
+  </div>
+  <div class="nc" id="c5">
+    <button class="nc-btn" onclick="tCat('c5')">VI — Manifesto<span class="arr">▶</span></button>
+    <div class="ni-list">
+      <span class="ni" onclick="goS('manifesto')">Certification Manifesto</span>
+      <span class="ni" onclick="goS('manifesto')">Five Pillars</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" aria-label="Introduction">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-c">
+    <div class="hero-tag">★ Official Certification Dossier ★</div>
+    <div class="hero-zh">阳意拳</div>
+    <div class="hero-t1">Yangyiquan Kung Fu</div>
+    <div class="hero-t2">Self Defense Association — International</div>
+    <div class="hero-div"><div class="hdl"></div><div class="hds">龙</div><div class="hdr2"></div></div>
+    <p class="hero-ql">"The Fist of the Light of Intention — a complete martial cosmos: a philosophy of life, a method of spiritual development and a science of inner mastery."</p>
+    <div class="hero-founder">
+      <div class="hero-photo"><img id="hero-logo-img" src="" alt="Pedro Barros"></div>
+      <div class="hero-fn">
+        <small>Founder &amp; Head Instructor</small>
+        <strong>Pedro Barros</strong>
+        <em>Sultan Assad Abd-Al-Ghalib · 神秘龙 Shénmì Lóng</em>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ═══ BIOGRAPHY ═══ -->
+<div id="biography" class="sf" style="background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)">
+<div class="sfi">
+  <div class="sh rv">
+    <span class="st">Chapter I — Identity</span>
+    <h2>The Founder</h2>
+    <div class="sh-zh">师父神秘龙</div>
+    <div class="sh-rule"></div>
+  </div>
+  <div class="bio-grid">
+    <div class="bio-pcol rv">
+      <div style="position:relative">
+        <div style="width:100%;padding-bottom:118%;position:relative;overflow:hidden;border:1px solid var(--bdr);border-bottom:3px solid var(--red)">
+          <img id="bio-logo-img" src="" alt="Pedro Barros — Sultan Assad Abd-Al-Ghalib"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:sepia(7%) contrast(1.04)">
+        </div>
+      </div>
+      <div class="bio-card">
+        <div class="bcr"><span class="bclbl">Civil Name</span><span class="bcval">Pedro Barros</span></div>
+        <div class="bcr"><span class="bclbl">Islamic Name (in transition)</span><span class="bcval">Sultan Assad Abd-Al-Ghalib</span></div>
+        <div class="bcr"><span class="bclbl">Martial Title</span><span class="bcval zh">神秘龙</span></div>
+        <div class="bcr"><span class="bclbl" style="margin-top:2px"></span><span class="bcval" style="font-size:10px;color:var(--txtd)">Shénmì Lóng — "The Mystical Dragon"</span></div>
+        <div class="bcr"><span class="bclbl">Base</span><span class="bcval" style="font-size:10px">Lisbon, Portugal · Europa · Mundo</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="bio-blk rv">
+        <h3>Official Identity Note</h3>
+        <p>The creator, Founder and Head Instructor of the YANGYIQUAN KUNG FU martial system is <strong style="color:var(--gold)">Pedro Barros</strong>. At an institutional and spiritual level, the Master is recognised by his Islamic name, <strong style="color:var(--gold)">Sultan Assad Abd-Al-Ghalib</strong> — currently in legal and administrative transition to become his definitive civil name — and his Chinese martial title is <strong style="color:var(--gold)">Shénmì Lóng (神秘龙), The Mystical Dragon</strong>. Both identities are fully legitimate, complementary and inseparable from this Master's person and work.</p>
+      </div>
+      <div class="bio-blk rv" id="lineage">
+        <h3>Martial Lineage</h3>
+        <p>The YANGYIQUAN system was forged through decades of rigorous study, practice and progressive illumination — combining the heritage of Yang Taijiquan, Chen Taijiquan, Nanquan and Karate Shukokai under the guidance of his masters, to transcend them and forge an autonomous martial language of supreme efficacy.</p>
+        <ul class="tl" style="margin-top:14px">
+          <li><div class="tl-dot"></div><div>
+            <div class="tl-t">Karate Shukokai <span class="badge">National Team</span></div>
+            <div class="tl-n">Under Sensei Carmindo Paiva. National team level experience. Foundation in strikes, kata and competitive application.</div>
+          </div></li>
+          <li><div class="tl-dot"></div><div>
+            <div class="tl-t">Kung Fu — Yang Taijiquan · Chen Taijiquan · Nanquan</div>
+            <div class="tl-n">Under Shifu Diogo Sant'Ana. Direct transmission of classical internal and southern Chinese arts.</div>
+          </div></li>
+          <li><div class="tl-dot"></div><div>
+            <div class="tl-t">YANGYIQUAN — Original System (阳意拳)</div>
+            <div class="tl-n">Synthesis and transcendence of all received traditions — an autonomous martial system of original philosophy, technique and pedagogy. The first Chinese martial system developed from the Portuguese cultural perspective.</div>
+          </div></li>
+        </ul>
+      </div>
+      <div class="bio-blk rv">
+        <h3>The Dojo</h3>
+        <p>The training space is a sacred archive — adorned with classical Chinese calligraphy, Taoist and Buddhist iconography, and the atmospheric density of a genuine martial heritage transmitted across continents. The following calligraphy hangs in the hall of the Mystical Dragon:</p>
+        <div class="calli-wrap" style="margin-top:14px">
+          <div style="background:var(--bg3);padding:18px;text-align:center">
+            <div style="font-family:'Ma Shan Zheng',cursive;font-size:52px;color:var(--gold);letter-spacing:12px;filter:drop-shadow(0 0 8px rgba(197,160,89,.2))">不错勤勉</div>
+          </div>
+          <div class="calli-cap">
+            <span class="calli-zh">Hall of the Mystical Dragon</span>
+            <span class="calli-en">Bú Cuò Qínmiǎn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ ETYMOLOGY ═══ -->
+<section id="etymology" class="sec">
+  <div class="sh rv">
+    <span class="st">Chapter I — Doctrine</span>
+    <h2>Etymology of 阳意拳</h2>
+    <div class="sh-zh">The Three Ideograms of Power</div>
+    <div class="sh-rule"></div>
+  </div>
+  <div class="etym-grid rv">
+    <div class="etym-card">
+      <span class="ec-ch">阳</span>
+      <span class="ec-py">YÁNG</span>
+      <p class="ec-m">Light, Sun, Radiance — the Luminous and Active Principle of the universe. In the system, it symbolises the internal illumination of consciousness and the radiant force of the warrior spirit.</p>
+    </div>
+    <div class="etym-card">
+      <span class="ec-ch">意</span>
+      <span class="ec-py">YÌ</span>
+      <p class="ec-m">Intention, Mind, Will — the pulsating core of the system: the idea that precedes movement, the thought that governs Qi. Without Yi, there is no true Wushu.</p>
+    </div>
+    <div class="etym-card">
+      <span class="ec-ch">拳</span>
+      <span class="ec-py">QUÁN</span>
+      <p class="ec-m">Fist, combat system, martial art — designating not merely a physical strike, but the totality of a structured system of techniques, principles and martial philosophy.</p>
+    </div>
+  </div>
+  <div class="qb rv">
+    <q>YANGYIQUAN postulates that supremacy in combat does not reside in muscle mass or brute speed, but in the clarity and purity of mental intention that precedes, accompanies and transcends every physical action. This is the philosophical revolution that Pedro Barros — Sultan Assad Abd-Al-Ghalib has brought to the world of contemporary Wushu.</q>
+    <cite>— Official Certification Dossier</cite>
+  </div>
+  <div class="qb rv" style="border-left-color:var(--gold3)">
+    <div style="font-size:8px;letter-spacing:4px;color:var(--red2);text-transform:uppercase;margin-bottom:8px">Supreme Combat Principle</div>
+    <q style="font-family:var(--ff);font-style:normal;font-size:16px;color:var(--gold);letter-spacing:1px">"The greatest war you ever won is the one you never began."</q>
+    <p style="font-family:var(--ffc);font-style:italic;font-size:14px;color:var(--txt);margin-top:9px;line-height:1.8">The YANGYIQUAN recognises three dimensions of conflict: the outer war (physical combat), the inner war (combat against oneself — one's own fears, vices and limitations) and the cosmic war (the confrontation between light and darkness on a universal scale). The true warrior conquers his inner world first — and from that fortress of peace, faces the outer world with a serenity that confounds and paralyses the adversary.</p>
+    <cite style="margin-top:8px;display:block">— Sultan Assad Abd-Al-Ghalib · Shénmì Lóng</cite>
+  </div>
+</section>
+
+<!-- ═══ VIRTUES ═══ -->
+<div id="virtues" class="sf" style="background:var(--bg2)">
+<div class="sfi">
+  <div class="sh rv">
+    <span class="st">Chapter I — Ethics</span>
+    <h2>The Three Unbreakable Virtues</h2>
+    <div class="sh-zh">三德 — Sān Dé</div>
+    <div class="sh-rule"></div>
+  </div>
+  <p style="font-family:var(--ffc);font-size:15px;color:var(--txt);line-height:1.9;max-width:720px;margin-bottom:28px" class="rv">The YANGYIQUAN recognises that external wars are always the reflection of unresolved internal wars. The system therefore founds all its practice on three virtues which, when cultivated sincerely, prevent conflict, strengthen the spirit and guarantee victory in every dimension of existence.</p>
+  <div class="vg rv">
+    <div class="vc">
+      <div class="vc-n">Virtue I</div>
+      <div class="vc-zh">忍耐</div>
+      <div class="vc-name">Patience — Rěnnài</div>
+      <p class="vc-d">Patience in the YANGYIQUAN is not passive resignation; it is the active manifestation of inner mastery. The warrior who has cultivated patience has learned to absorb the blow of suffering as water absorbs a rock — without breaking, without retreating. In combat, it is the capacity to wait for the exact moment to act: when the adversary's opening is maximum.</p>
+    </div>
+    <div class="vc">
+      <div class="vc-n">Virtue II</div>
+      <div class="vc-zh">善意</div>
+      <div class="vc-name">Kindness — Shànyì</div>
+      <p class="vc-d">Not naïve or sentimental goodness, but kindness as deep understanding of human nature — active compassion that perceives the adversary's suffering even in the moment of combat. The technique of Shíbié Bié Rén Xīn (识别别人心) — "Identify the Heart of Another" — is its direct martial expression. Kindness also acts as a karmic shield.</p>
+    </div>
+    <div class="vc">
+      <div class="vc-n">Virtue III</div>
+      <div class="vc-zh">宽恕</div>
+      <div class="vc-name">Forgiveness — Kuānshù</div>
+      <p class="vc-d">Forgiveness is not a sentimental concession — it is a strategic act of supreme spiritual intelligence: the liberation of karmic chains that bind us to the adversary and drain our vital energy. Not forgiving is equivalent to holding a closed fist over a ball of fire: whoever suffers most is whoever holds the fire. The warrior who forgives frees his own energetic field.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ NEI GONG ═══ -->
+<section id="neigong" class="sec">
+  <div class="sh rv">
+    <span class="st">Chapter II — Internal Arts</span>
+    <h2>Nei Gong — The 9 Internal Powers</h2>
+    <div class="sh-zh">內功 · 九力</div>
+    <div class="sh-rule"></div>
+  </div>
+  <p style="font-family:var(--ffc);font-size:15px;color:var(--txt);line-height:1.9;margin-bottom:28px;max-width:720px" class="rv">The YANGYIQUAN founds its technical and philosophical superiority on a Nei Gong (內功) system of unprecedented depth — developed and articulated by Sultan Assad Abd-Al-Ghalib. These nine internal powers are not merely theoretical concepts or philosophical allegories; they are functional tools of psychological, energetic and spiritual development which the practitioner must progressively cultivate.</p>
+  <div class="pg rv">
+    <div class="pt">
+      <div class="pt-lbl">四极法 — The 4 Extreme Powers (Sì Jí Fǎ)</div>
+      <div class="pi">
+        <div class="pi-zh">已</div>
+        <div>
+          <div class="pi-name">Yǐ Jīng (已经) — "The Already Is"</div>
+          <div class="pi-d">Omniscient vision — the capacity to perceive reality as it truly is, without distortions of ego, fear or precipitate judgement. The highest power of the system. Grants understanding of things as they are. Cultivated through deep meditation and radical introspection.</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">天</div>
+        <div>
+          <div class="pi-name">Tiān (天) — The Heaven</div>
+          <div class="pi-d">Connection to universal laws — alignment with the eternal principles of justice, truth and compassion. Manifests in practice as high-precision martial intuition: the capacity to anticipate the adversary's movements not through rational analysis but through direct energetic perception.</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">磁</div>
+        <div>
+          <div class="pi-name">Dì Cí (地磁) — The Earth-Magnet</div>
+          <div class="pi-d">Absolute rooting — absorbing Earth Qi through the feet, storing it in the Dan Tian and releasing it as controlled explosive force (Fajin). The foundation of all devastating techniques in the YANGYIQUAN.</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">狱</div>
+        <div>
+          <div class="pi-name">Dì Yù (地狱) — The Underworld</div>
+          <div class="pi-d">Domination and transformation of shadow energies. In combat: the capacity to absorb the adversary's aggressive energy and transform it, so that the aggressor finds his own destructive energy turned against him while the warrior remains serene.</div>
+        </div>
+      </div>
+    </div>
+    <div class="pt">
+      <div class="pt-lbl">五中法 — The 5 Intermediate Powers (Wǔ Zhōng Fǎ)</div>
+      <div class="pi">
+        <div class="pi-zh">识</div>
+        <div>
+          <div class="pi-name">Shíbié Bié Rén Xīn (识别别人心)</div>
+          <div class="pi-d">Identify the Heart of Another — direct perception of the adversary's internal state, deepest motivations, unconscious fears and hidden intentions. Transcends mere body language reading. Also the foundation of the Dao Zhiliao therapeutic method.</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">造</div>
+        <div>
+          <div class="pi-name">Chuàng Zào (创造) — Creative Originality</div>
+          <div class="pi-d">Observing nature to create techniques — the living methodology of the great ancient Chinese masters. "Observe animals, observe trees, see the shape of rocks, the wind." Each natural form contains principles of mechanical efficiency translatable into devastating techniques.</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">斩</div>
+        <div>
+          <div class="pi-name">Zhǎn (斩) — The Cut</div>
+          <div class="pi-d">Cutting energetic, psychological and karmic bonds. In physical dimension: the decisive cutting strike with the hand edge, elbow as axe, fingers as lance. In spiritual dimension: a ritual of liberation in which the practitioner cuts the invisible chains connecting him to fear, rancour or doubt.</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">藏</div>
+        <div>
+          <div class="pi-name">Cáng Bǎo (藏宝) — The Hidden Treasure</div>
+          <div class="pi-d">The Qi as information — the totality of thoughts, intentions and emotional states of all beings present in a combat field, floating literally in the air. The one who can read this information possesses absolute informational advantage. "If you breathe in the face of fear, it no longer dominates you."</div>
+        </div>
+      </div>
+      <div class="pi">
+        <div class="pi-zh">制</div>
+        <div>
+          <div class="pi-name">Zhì (制) — The Dominion</div>
+          <div class="pi-d">Complete and conscious mastery of the polar forces — Yin and Yang — in one's own being and environment. The master of Zhì knows when to be water and when to be fire, when to advance and when to retreat. "Whoever has all Yin and Yang within himself becomes a universe."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMBAT TACTICS ═══ -->
+<div id="tactics" class="sf" style="background:var(--bg2)">
+<div class="sfi">
+  <div class="sh rv">
+    <span class="st">Chapter III — War Psychology</span>
+    <h2>Tactics of War &amp; Combat Psychology</h2>
+    <div class="sh-zh">战术心理学</div>
+    <div class="sh-rule"></div>
+  </div>
+  <div class="qb rv" style="margin-bottom:28px">
+    <q style="font-family:var(--ff);font-style:normal;font-size:16px;color:var(--gold)">"Have the intention of defending yourself when you attack; that will give you more power."</q>
+    <cite>— Sultan Assad Abd-Al-Ghalib · The Fundamental War Paradox</cite>
+  </div>
+  <div class="tactic-list rv">
+    <div class="tactic">
+      <div class="tactic-title">The Fundamental War Paradox</div>
+      <p class="tactic-body">The most counter-intuitive and most powerful principle of the YANGYIQUAN: every attack must be born from a pure mental intention of defence. The warrior who attacks in anger generates tense, premature and telegraphed movements. The warrior who attacks by defence — with the mind focused on protecting what he loves — generates fluid, explosive and precise movements. The muscles remain relaxed until the final millisecond of impact, transmitting maximum force.</p>
+    </div>
+    <div class="tactic">
+      <div class="tactic-title">Prior Knowledge — Victory Before Combat</div>
+      <p class="tactic-body">The real battle occurs before the first blow. Know your attack before you need to attack. Identify the adversary's defects — physical, technical, emotional — and design your strategy around them. Choose a sequence of attacks and execute it with vehemence and precision, without hesitation. Tell yourself: "Now I attack", and then attack. Internal certainty creates a disturbance in the adversary's field of perception that prevents him from reacting quickly.</p>
+    </div>
+    <div class="tactic">
+      <div class="tactic-title">The Annulment Strategy — Destroy the Foundations</div>
+      <p class="tactic-body">"Attack the legs. Attack what is slow. The leaves move easily; the roots move slowly. Do not allow the adversary to root his confidence. Make him dance like a foolish dancer." The knees are the pillars of the adversary's house. A fighter without leg mobility has lost his capacity to generate power, move to attack or defend, and maintain balance under pressure.</p>
+    </div>
+    <div class="tactic">
+      <div class="tactic-title">Temporary Blindness Tactic</div>
+      <p class="tactic-body">Threatening the eyes with the fingers not as an end in itself, but as a distraction that forces the adversary to raise his guard, expose his lower flanks and compromise his concentration. While the adversary's mind is focused on protecting his eyes, the YANGYIQUAN executes the real attack on the knees, solar plexus, spine or genitals.</p>
+    </div>
+    <div class="tactic">
+      <div class="tactic-title">Light as a Weapon — The Doctrine of Pure Intentions</div>
+      <p class="tactic-body">"If your adversary is on the side of the light, you will not defeat him. No one defeats the light." In physical terms: always position yourself with the light source behind you. At the metaphysical level: the 'light' symbolises rectitude of intention, moral purity and alignment with the universal principles of justice. The confidence born of a clean conscience is, in itself, an incomparable combat tool.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ ARSENAL ═══ -->
+<section id="arsenal" class="sec">
+  <div class="sh rv">
+    <span class="st">Chapter IV — Physical Arsenal</span>
+    <h2>The Physical Arsenal</h2>
+    <div class="sh-zh">术法 · 身法</div>
+    <div class="sh-rule"></div>
+  </div>
+  <p style="font-family:var(--ffc);font-size:15px;color:var(--txt);line-height:1.9;margin-bottom:28px;max-width:720px" class="rv">The YANGYIQUAN demonstrates its technical supremacy through complete mastery of the Ti, Da, Na, Shuai system — the quadruple taxonomy of Chinese martial techniques covering the totality of unarmed combat possibilities.</p>
+  <div class="aq-grid rv">
+    <div class="aq">
+      <div class="aq-lbl">Ti — 踢</div>
+      <div class="aq-zh">踢</div>
+      <div class="aq-name">Kicks</div>
+      <p class="aq-d">All trajectories, heights and force vectors. Prioritises kicks to the knees (structural collapse), lateral kicks to the neck, circular kicks to the thorax and sweeps.</p>
+    </div>
+    <div class="aq">
+      <div class="aq-lbl">Da — 打</div>
+      <div class="aq-zh">打</div>
+      <div class="aq-name">Strikes</div>
+      <p class="aq-d">Fist strikes, palm strikes, elbow, back of the hand, hand edge and palm base. Each strike is executed with Fajin — the explosive emission of force from the Dan Tian.</p>
+    </div>
+    <div class="aq">
+      <div class="aq-lbl">Na — 拿</div>
+      <div class="aq-zh">拿</div>
+      <div class="aq-name">Joint Control &amp; Locks</div>
+      <p class="aq-d">Joint locks, vital point pressure, neck grabs, finger and wrist manipulations, controls that position the adversary for devastating follow-up strikes.</p>
+    </div>
+    <div class="aq">
+      <div class="aq-lbl">Shuai — 摔</div>
+      <div class="aq-zh">摔</div>
+      <div class="aq-name">Throws &amp; Projections</div>
+      <p class="aq-d">Leg sweeps, hip projections, structural collapses via attack to the pillars (knees), and combined hand-leg grip projections.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--bdr);padding:20px 24px;margin-bottom:28px" class="rv">
+    <div style="font-size:8px;letter-spacing:4px;color:var(--red2);text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bdrr)">General Biomechanical Principles</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="background:var(--bg3);border-left:2px solid var(--gold3);padding:12px 14px"><div style="font-family:var(--ff);font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">Relaxation-Explosion</div><div style="font-size:12px;color:var(--txtd)">Muscles remain completely relaxed during the trajectory and contract explosively only at the millisecond of impact.</div></div>
+      <div style="background:var(--bg3);border-left:2px solid var(--gold3);padding:12px 14px"><div style="font-family:var(--ff);font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">Ascending Kinetic Chain</div><div style="font-size:12px;color:var(--txtd)">All force originates in the feet-ground connection and rises through knees, hips, spine, shoulder to the point of impact.</div></div>
+      <div style="background:var(--bg3);border-left:2px solid var(--gold3);padding:12px 14px"><div style="font-family:var(--ff);font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">Double Hand Action</div><div style="font-size:12px;color:var(--txtd)">The hand that does not attack is always active: simulating a prior grip, protecting the centreline or preparing the next movement.</div></div>
+      <div style="background:var(--bg3);border-left:2px solid var(--gold3);padding:12px 14px"><div style="font-family:var(--ff);font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:4px">Continuous Movement</div><div style="font-size:12px;color:var(--txtd)">No technique exists in isolation. Each movement generates the next; each attack prepares the next defence. Combat is a continuous flow.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TECHNIQUES ═══ -->
+<div id="techniques" class="sf" style="background:var(--bg2)">
+<div class="sfi">
+  <div class="sh rv">
+    <span class="st">Technical Codex</span>
+    <h2>Signature Techniques of the YANGYIQUAN</h2>
+    <div class="sh-zh">龙系技术</div>
+    <div class="sh-rule"></div>
+  </div>
+  <p style="font-family:var(--ffc);font-size:15px;color:var(--txtd);margin-bottom:20px" class="rv">Tap any technique to reveal its full biomechanical analysis and tactical applications.</p>
+  <div class="tc-grid rv" id="tc-grid"></div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="cModal(event)" role="dialog" aria-modal="true" aria-label="Technique details">
+  <div class="modal-box">
+    <button class="mx" onclick="cModal(null,1)" aria-label="Close">✕</button>
+    <div class="m-id" id="m-id"></div>
+    <div class="m-zh" id="m-zh"></div>
+    <div class="m-en" id="m-en"></div>
+    <div class="ms"><h4>Category</h4><p id="m-cat"></p></div>
+    <div class="ms"><h4>Biomechanics</h4><p id="m-bio"></p></div>
+    <div class="ms"><h4>Applications &amp; Targets</h4><p id="m-app"></p></div>
+  </div>
+</div>
+
+<!-- ═══ DAO ZHILIAO ═══ -->
+<section id="dao" class="sec">
+  <div class="sh rv">
+    <span class="st">Chapter V — Martial Medicine</span>
+    <h2>Dao Zhiliao — Martial Medicine &amp; Therapy</h2>
+    <div class="sh-zh">道治疗 — The Cure by the Way</div>
+    <div class="sh-rule"></div>
+  </div>
+  <div class="dao-intro rv">
+    <div class="dao-zh-blk">
+      <span class="dao-ch">道</span>
+      <span class="dao-py">Dào Zhìliáo</span>
+      <span class="dao-tr">"The Cure by the Way"</span>
+    </div>
+    <div class="dao-text">
+      <p>The YANGYIQUAN KUNG FU adopts as an irrenunciable principle that a true martial system does not only destroy — it also heals. The history of the great Chinese martial traditions is inseparably linked to traditional medicine, phytotherapy and the therapeutic arts.</p>
+      <p>Sultan Assad Abd-Al-Ghalib has integrated into the YANGYIQUAN a complete medical and therapeutic system denominated <strong style="color:var(--gold)">Dao Zhiliao (道治疗)</strong> — "The Cure by the Way" — which comprises both energetic and philosophical methods as well as the use of traditional topical medicines. This system also includes Yin-Yang energy therapy and the therapeutic application of Qi and Yi (directed intention).</p>
+      <p>The technique of <strong style="color:var(--gold)">Shíbié Bié Rén Xīn</strong>, in its therapeutic dimension, allows the advanced practitioner to feel the patient's energetic blockages as if they were his own, and from that empathic resonance, apply the Zhì to restore the balance of Yin and Yang.</p>
+    </div>
+  </div>
+  <div class="rv">
+    <div style="font-family:var(--ff);font-size:8px;font-weight:700;letter-spacing:4px;color:var(--red2);text-transform:uppercase;margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--bdrr)">V.1 — Dit Da Jow (跌打酒) — Professional Martial Liniment Formulations</div>
+    <p style="font-family:var(--ffc);font-size:14px;color:var(--txt);line-height:1.9;margin-bottom:16px">The Dit Da Jow ("Wine for Strikes and Falls") is the oldest and most venerated topical preparation of Chinese martial medicine. The Master has researched and developed a complete system of formulations adapted to the Iberian context — using medicinal plants accessible in Portugal — without sacrificing the potency of secret ingredients from the Chinese tradition. Preparation method: prolonged alcoholic maceration (500 ml at 70-96% v/v), minimum 5–7 weeks with daily agitation, stored in dark flasks away from direct light. Efficacy increases exponentially with maceration time.</p>
+    <div style="overflow-x:auto">
+    <table class="ftt">
+      <thead>
+        <tr><th>Formula</th><th>Function</th><th>Main Ingredients (Portugal + China)</th><th>Efficacy</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="fn2">Bone Strength</span></td><td><span class="ff3">Bone Strengthening &amp; Regeneration</span></td><td style="font-size:11px;color:var(--txtd)">Cavalinha, Angélica, Salgueiro Branco, Canela, Casca de Carvalho, Mirra + San Qi, Mastruz</td><td><span class="eff">98–100%</span></td></tr>
+        <tr><td><span class="fn2">Tendon Flex</span></td><td><span class="ff3">Tendon Flexibility &amp; Regeneration</span></td><td style="font-size:11px;color:var(--txtd)">Centelha Asiática, Cavalinha, Arnica, Gengibre, Canela, Mirra + San Qi, Du Zhong, Mastruz</td><td><span class="eff">97–99%</span></td></tr>
+        <tr><td><span class="fn2">Joint Relief</span></td><td><span class="ff3">Anti-inflammatory &amp; Joint Regeneration</span></td><td style="font-size:11px;color:var(--txtd)">Oliveira, Salgueiro Branco, Canela, Louro, Alfazema, Mirra + San Qi, Harpago, Mastruz</td><td><span class="eff">96–99%</span></td></tr>
+        <tr><td><span class="fn2">Skin Regenerator</span></td><td><span class="ff3">Healing &amp; Skin Regeneration</span></td><td style="font-size:11px;color:var(--txtd)">Calêndula, Camomila, Cúrcuma, Arnica, Alfazema, Mirra + San Qi, Ginkgo Biloba, Mastruz</td><td><span class="eff">97–99%</span></td></tr>
+        <tr><td><span class="fn2">Muscle &amp; Soft Tissue</span></td><td><span class="ff3">Soft Tissue &amp; Muscular Treatment</span></td><td style="font-size:11px;color:var(--txtd)">Gengibre, Arnica, Cavalinha, Camomila, Canela, Centelha Asiática, Mirra + San Qi, Alecrim, Mastruz</td><td><span class="eff">97–99%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEDIA (no thumbnails, just links) ═══ -->
+<div id="media" class="sf" style="background:var(--bg2)">
+<div class="sfi">
+  <div class="sh rv">
+    <span class="st">Chapter V — Media</span>
+    <h2>Videos</h2>
+    <div class="sh-zh">视频</div>
+    <div class="sh-rule"></div>
+  </div>
+  <div class="media-links rv">
+    <a class="media-link-card"
+       href="https://www.instagram.com/reel/DYO0Ie4MYEH/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Watch Yangyiquan Kung Fu System Essence on Instagram">
+      <div class="media-link-info">
+        <div class="media-link-platform">Instagram Reel</div>
+        <div class="media-link-name">Yangyiquan Kung Fu — System Essence</div>
+        <div class="media-link-desc">Shénmì Lóng demonstrating the signature techniques and movement vocabulary of the YANGYIQUAN system.</div>
+      </div>
+      <div class="media-link-arrow">→</div>
+    </a>
+    <a class="media-link-card"
+       href="https://youtu.be/mYAFj4yPWnM"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Watch Yangyiquan Kung Fu Full Training Session on YouTube">
+      <div class="media-link-info">
+        <div class="media-link-platform">YouTube</div>
+        <div class="media-link-name">Yangyiquan Kung Fu — Full Training Session</div>
+        <div class="media-link-desc">Complete training session featuring the Dragon Techniques, Nei Gong practice and combat applications of the YANGYIQUAN system.</div>
+      </div>
+      <div class="media-link-arrow">→</div>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- ═══ LITERATURE ═══ -->
+<div id="literature" class="sf">
+<div class="sfi">
+  <div class="sh rv">
+    <span class="st">Published Works</span>
+    <h2>The Yangyiquan Library</h2>
+    <div class="sh-zh">武学典藏</div>
+    <div class="sh-rule"></div>
+  </div>
+  <div class="bk-grid rv">
+    <a class="bk" href="https://clubedeautores.pt/livro/vol-1-kung-fu-yangyiquan" target="_blank" rel="noopener noreferrer" aria-label="Acquire Vol. 1 Kung Fu Yangyiquan">
+      <div class="bk-n">Volume I</div>
+      <span class="bk-icon">阳</span>
+      <div class="bk-title">Kung Fu Yangyiquan</div>
+      <div class="bk-sub">Foundations of the System</div>
+      <div class="bk-btn">Acquire Vol. I →</div>
+    </a>
+    <a class="bk" href="https://clubedeautores.pt/livro/vol-2-kung-fu-yangyiquan" target="_blank" rel="noopener noreferrer" aria-label="Acquire Vol. 2 Kung Fu Yangyiquan">
+      <div class="bk-n">Volume II</div>
+      <span class="bk-icon">意</span>
+      <div class="bk-title">Kung Fu Yangyiquan</div>
+      <div class="bk-sub">Advanced Technical Doctrine</div>
+      <div class="bk-btn">Acquire Vol. II →</div>
+    </a>
+    <a class="bk" href="https://clubedeautores.pt/livro/vol-3-kung-fu-yangyiquan-dao-zhiliao" target="_blank" rel="noopener noreferrer" aria-label="Acquire Vol. 3 Kung Fu Yangyiquan & Dao Zhiliao">
+      <div class="bk-n">Volume III</div>
+      <span class="bk-icon">道</span>
+      <div class="bk-title">Kung Fu Yangyiquan &amp; Dao Zhiliao</div>
+      <div class="bk-sub">Martial Medicine &amp; Therapy</div>
+      <div class="bk-btn">Acquire Vol. III →</div>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- ═══ MANIFESTO ═══ -->
+<div id="manifesto" class="mani-wrap">
+<div class="mani-inner">
+  <div class="sh rv" style="text-align:center">
+    <span class="st">Chapter VI — Official Manifesto</span>
+    <h2>Certification Manifesto</h2>
+    <div class="sh-zh">认证宣言</div>
+    <div class="sh-rule" style="margin:12px auto"></div>
+  </div>
+  <div class="mani-seal-wrap rv">
+    <img id="mani-logo-img" src="" alt="Yangyiquan Kung Fu Association Seal">
+  </div>
+  <p class="rv" style="font-family:var(--ffc);font-style:italic;font-size:14px;color:var(--txtd);margin-bottom:24px;line-height:1.8">
+    To the Honourable Evaluation Committees of International Wushu Federations and Martial Arts Organisations. Lisbon, Portugal.
+  </p>
+  <div class="mani-pillars rv">
+    <div class="pp">
+      <div class="pp-n">First</div>
+      <div class="pp-t">Philosophical Originality</div>
+      <p class="pp-d">The YANGYIQUAN (阳意拳) constitutes a genuinely original philosophical-martial system. Its foundation — the Illumination of Mental Intention (Yi) as the governing principle of martial supremacy — represents a creative synthesis without direct precedents in contemporary Wushu.</p>
+    </div>
+    <div class="pp">
+      <div class="pp-n">Second</div>
+      <div class="pp-t">Technical Completeness</div>
+      <p class="pp-d">The system masters the quadruple Chinese martial taxonomy Ti, Da, Na and Shuai, demonstrating a broad and functional technical vocabulary. The nominal techniques — Long Di Quan, Long Shan Zhao, Long Tian Quan, Long Wei Bian, Long Sui Jiao, Long Zhan Yi and others — are grounded in solid biomechanical principles.</p>
+    </div>
+    <div class="pp">
+      <div class="pp-n">Third</div>
+      <div class="pp-t">Genealogical Authenticity</div>
+      <p class="pp-d">Verifiable martial genealogy including direct instruction under Shifu Diogo Sant'Ana in Yang Taijiquan, Chen Taijiquan and Nanquan, and under Sensei Carmindo Paiva in Karate Shukokai at national team level.</p>
+    </div>
+    <div class="pp">
+      <div class="pp-n">Fourth</div>
+      <div class="pp-t">Unique Cultural Contribution</div>
+      <p class="pp-d">The YANGYIQUAN KUNG FU represents the first Chinese martial system developed from the Portuguese cultural perspective — "land of fishermen and conquerors" — integrating the martial heritage of China with the spirit of Portugal and the Islamic spiritual orientation of the founder.</p>
+    </div>
+    <div class="pp">
+      <div class="pp-n">Fifth</div>
+      <div class="pp-t">Integrated Therapeutic System</div>
+      <p class="pp-d">The YANGYIQUAN possesses a complete medical-therapeutic system (Dao Zhiliao) which includes original Dit Da Jow formulations combining Chinese and Portuguese herbal pharmacology, Yin-Yang energy medicine techniques and healing methods via directed intention. This integration follows the noblest tradition of classical Chinese martial arts.</p>
+    </div>
+  </div>
+  <span class="mani-sym rv">龙 ✦ 虎 ✦ 龙</span>
+  <p class="mani-ax rv">"The best attack is defence.<br>Have the intention of defending yourself when you attack;<br>that will give you more power."</p>
+  <div class="mani-at rv">— Pedro Barros · Sultan Assad Abd-Al-Ghalib · Shénmì Lóng<br>Founder &amp; Head Instructor — YANGYIQUAN KUNG FU — SELF DEFENSE ASSOCIATION</div>
+  <div class="qb rv" style="text-align:left;margin-bottom:32px">
+    <q>"The Qi hides the Yi. The Yi manifests the Bao. The Bao is victory."</q>
+    <cite>— 阳意拳 · YANGYIQUAN KUNG FU · Portugal — Europa — Mundo</cite>
+  </div>
+  <div class="mani-btns rv">
+    <a href="https://clubedeautores.pt/livro/vol-1-kung-fu-yangyiquan" target="_blank" rel="noopener" class="btn">Vol. I</a>
+    <a href="https://clubedeautores.pt/livro/vol-2-kung-fu-yangyiquan" target="_blank" rel="noopener" class="btn">Vol. II</a>
+    <a href="https://clubedeautores.pt/livro/vol-3-kung-fu-yangyiquan-dao-zhiliao" target="_blank" rel="noopener" class="btn">Vol. III</a>
+    <a href="https://www.instagram.com/reel/DYO0Ie4MYEH/" target="_blank" rel="noopener" class="btn btn-r">Instagram Reel →</a>
+    <a href="https://youtu.be/mYAFj4yPWnM" target="_blank" rel="noopener" class="btn btn-r">YouTube Session →</a>
+  </div>
+</div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-logo-wrap">
+    <img id="ft-logo-img" src="" alt="Yangyiquan Kung Fu Seal">
+  </div>
+  <div class="ft-name">Yangyiquan Kung Fu — Self Defense Association</div>
+  <div class="ft-sub">International · Portugal · Europa · Mundo</div>
+  <div class="ft-zh">神秘龙 · Sultan Assad Abd-Al-Ghalib</div>
+  <div class="ft-sub">Founder &amp; Head Instructor</div>
+  <div class="ft-rule"></div>
+  <div class="ft-copy">© Yangyiquan Kung Fu — Self Defense Association · All Rights Reserved · Portugal</div>
+</footer>
+</main>
+
+<script>
+/* ── LOGO BASE64 ── */
+const LOGO_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4QDgRXhpZgAASUkqAAgAAAAIABsBBQABAAAAbgAAABoBBQABAAAAdgAAAAABBAABAAAA0AcAAAEBBAABAAAA0AcAABMCAwABAAAAAQAAAGmHBAABAAAAfgAAABIBAwABAAAAAQAAACgBAwABAAAAAgAAAAAAAABgAAAAAQAAAGAAAAABAAAABwAAkAIABAAAADAyMTAAoAcABAAAADAxMDABoAMAAQAAAP//AAACoAMAAQAAANAHAAABkQcABAAAAAECAwADoAMAAQAAANAHAAAIkgQAAQAAAAAAAAAAAAAA/+ENtmh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8APD94cGFja2V0IGJlZ2luPSI/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIFRlc3QuU05BUFNIT1QiPgogIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgIHhtbG5zOkF0dHJpYj0iaHR0cDovL25zLmF0dHJpYnV0aW9uLmNvbS9hZHMvMS4wLyIKICAgICAgICB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iCiAgICAgICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIgogICAgICB4bXA6Q3JlYXRvclRvb2w9IkNhbnZhIChSZW5kZXJlcikgZG9jPURBSEpic0Q5OHBjIHVzZXI9VUFHSmI3TWdkancgYnJhbmQ9QkFHSmI2T2diU28iPgogICAgICA8QXR0cmliOkFkcz4KICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgIDxyZGY6bGkKICAgICAgICAgICAgQXR0cmliOkNyZWF0ZWQ9IjIwMjYtMDUtMTIiCiAgICAgICAgICAgIEF0dHJpYjpEYXRhPSJ7JnF1b3Q7ZG9jJnF1b3Q7OiZxdW90O0RBSEpic0Q5OHBjJnF1b3Q7LCZxdW90O3VzZXImcXVvdDs6JnF1b3Q7VUFHSmI3TWdkancmcXVvdDssJnF1b3Q7YnJhbmQmcXVvdDs6JnF1b3Q7QkFHSmI2T2diU28mcXVvdDt9IgogICAgICAgICAgICBBdHRyaWI6RXh0SWQ9Ijk5MWMyMzM3LWU3ZDYtNDcyZS04YzllLThlNDc0NDI2N2RkOCIKICAgICAgICAgICAgQXR0cmliOkZiSWQ9IjUyNTI2NTkxNDE3OTU4MCIKICAgICAgICAgICAgQXR0cmliOlRvdWNoVHlwZT0iMiIvPgogICAgICAgICAgPHJkZjpsaQogICAgICAgICAgICBBdHRyaWI6RmJJZD0iNTI1MjY1OTE0MTc5NTgwIgogICAgICAgICAgICBBdHRyaWI6Q3JlYXRlZD0iMjAyNi0wNS0xMiIKICAgICAgICAgICAgQXR0cmliOlRvdWNoVHlwZT0iMiIKICAgICAgICAgICAgQXR0cmliOkV4dElkPSI3MTgyMDVkMS0wYWYwLTQxNzktYTc4ZC1lNmU4MjFhM2M4ZTYiLz4KICAgICAgICA8L3JkZjpTZXE+CiAgICAgIDwvQXR0cmliOkFkcz4KICAgICAgPGRjOnRpdGxlPgogICAgICAgIDxyZGY6QWx0PgogICAgICAgICAgPHJkZjpsaSB4bWw6bGFuZz0ieC1kZWZhdWx0Ij5EZXNpZ24gc2VtIG5vbWUgLSAxPC9yZGY6bGk+CiAgICAgICAgPC9yZGY6QWx0PgogICAgICA8L2RjOnRpdGxlPgogICAgICA8ZGM6Y3JlYXRvcj4KICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgIDxyZGY6bGk+UGVkcm8gQmFycm9zPC9yZGY6bGk+CiAgICAgICAgPC9yZGY6U2VxPgogICAgICA8L2RjOmNyZWF0b3I+CiAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgCjw/eHBhY2tldCBlbmQ9InciPz7/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEsASwDASIAAhEBAxEB/8QAHQAAAgEFAQEAAAAAAAAAAAAAAAcGAgMEBQgBCf/EAE8QAAEDAwIEAwUEBgcFBQcFAAECAwQFBhEAIQcSMUETUWEIFCJxgTJCkaEVI1JicrEWJDOCosHRNENjkrJTwtLh8RclJjVzs/AnRYOTo//EABsBAAIDAQEBAAAAAAAAAAAAAAAEAwUGAgEH/8QAPREAAQMCAwQIBAUEAgEFAAAAAQACAwQREiExBUFRYRMicYGRocHwFDKx0QYjQlLhFXKS8SQzYjQ1Q6LS/9oADAMBAAIRAxEAPwDjLRo0aEI0aNGhCNGjRoQjRo0aEI0aNGhCNGjRoQjRqbWdwqve6Ah2BRXWIqukmWfBax5gq3V/dB03rV9muCgJcuW4Xn1bEsQGwhPy51gk/wDKNIVG06WDJ78+AzTMVHNL8rVzXjWTAgTp7vhQYciU5+yy0pZ/AA67SpvDThharAfeolKb5d/HqbocPz/WHH4DV+VxW4b0JvwGK5EITsGqcwVj/AAn89Vp29jyhiLvfK6cbst36nLk+l8LOIdSSFRbOrJSehcjFsfivGt5E4CcUZAybcSz/wDVmsp/72nzK4+26FEU+g1yf5K8NLYP4knWvd49VU59z4fySOxemY/knXn9SrnaRgdv+wmWbHxaBx7B/CUqPZ04nKH/AMupw9DUWv8AXVD3s7cUUDKaPDd9EVBn/NQ02P8A273aCccP4+PWar/TV1nj5cqP7bh6gj9ycr/NOvRXV+9rffepDsR/7HeB+yR0zgbxVigldnTXAO7Djbv/AEqJ1F6vZd3Ujm/Sls1mEE9VPQnEp/EjGuqontEsNnFTsWrx/MtPpX/MDUhpPtD8PpGETH6tSyeokRCUj6oJ/lqVu0qkfNHfs9lKybLLNbjtC4XIIOMb+WvNfQZM7g9fo8N1y0qy4rol5DaXv8QC8/LUauj2ZOG9XQp2mIqNBdVulUV/xWs/wOZ2+ShqePa0ZNnghKPoXjQrh7Rp/Xr7K98UpK37cmwLhYTuG0q93kf8izyn6K0k7hoNat6oKp9dpU2myk9WpTKm1H1GRuPUasI545fkN0q6NzPmC1ujRo1KuEaNGjQhGjRo0IRo0aNCEaNGjQhGjRo0IRo0aNCEaNGjQhGjRo0IRo0aNCEa9SkqUEpBJJwANSewLFr95zizSo3LHQoB+W7lLTXzPc/ujJ10rw/4Z2rY0X9IO+HLntJ5nahLAAa8ygHZsevX11WV21YaTqnN3AevBN09HJPnoOKSvD7gjc9xBuXVR+g6erBCn0ZeWP3W+o+asfXT5tTh1YdixBOMWMXWhlVQqS0qUD5jmwlP90Z1Hrq4tpU45AsqGKnIH25rwIYb9QDgq+uB89Ki4qqqpzzLuaqP1qaD8LCFYZa9ABsB8tUrjW15/MdgbwGvvtPcr+m2ayNvSWAH7nad38J11/jPQ2Hlxbdgy7glDYLbBQyD6qO5HyGoBc3EG+6gg++V2LbsdXRmFjxMfxbq/A6X7tYqDqRHickNknCWmE4zntnvqeweDlZiRf0lfNYo9oRVDmSqfIC31/JtJyfx118JSUdjJa+6+ZPYPsCpzU0zb4AZD/iPv5qES5VLdkl+Z+kazI7uSnTg/ic6E11TPwQqZAiDseTnV+epjw8syh3Pw6vScFyHa9RG0vxOR0htTW5JKMb55VdfMa3Ps9wYtftPiBa7kWO7Ml0zx4bpbSXEKTkYSrqN+TpqWWshjjkNicBAN+ds+zNQDaNVcNjsy/AeuqV7tbq7pJM9xGf+zSE/yGsZcycv7c+Wf/5TrKtSlP1+sxqSzKgw3XwcPTpAZZRhJJ5lnYdPx1NV8L4kc/1/ifYUbzSict4/4E6cfPDCcLtew+gSJrKybMyE95S7U7JPSVI9f1qv9dAkykZV77JTjqQ6dME2HZzasPcYLXH/ANOJJX/JOohHMCj3g057w1WKdBnIWXG2ylMptCwchKtwFAdDr1lRHIDgBy5EfUKLpp2nN58VsVUG/otFFZXS7hbppRziQuMst8v7WSOnrrVJrtRaRzO+FISrb9cwCD9RjTz4yybnrNLqd+WTe0mqWnMYDE6C08UGEhSQlSFtHonzOxGfLfWbbLN60jgLaTdmW3BrciW49LnsymEPDw1qPKAlRBOdunlqnG1CImve1tybWva2ROdxqPNWUdRVtcQyV1gO26QH6SpMn/baEhJ/bjL5SPpqQW1dlbojiTbF71Ol46RpLhU0fTCsp1ILYo1Mu13iFeF00RimxKPB+GDAyw21L+ykJA75Scg53VqBWbbs+6LkgW7TQ0Zk1fIhSyQhOASVKxnAABOrFs0UgcHZYbX3jS/PQIO0pHECVjXX5WPiLJ82z7Qd00ptCLvtxmrRx9qZTFBC8eZTuk/4dNahXvwu4qU0Up1+m1HxBvTaoyEupP7qV9/VBzrlG6+H1/2I0qbOp77UBJx75FdD0Y5OBkjYZPmBqOioQpeP0rCCXc5EmMOVaT541HHGyVuOF1xy9+vcuiykm6oJY7g7Tx+4XQfE72TqNPDs2wqkqkydz7hNUpyOo+SXN1o/vcw9Rrly+7HumyKqabc9Gk05458NSxlt0eaFj4Vj5HT04d8Zb5tJtpHviLuoTeAWZCz7w0n91f2h8jkfLXQlqXtw54xUB2juNxppcTmRSKi2A6g+aR3x+0g5HppuKskiyfmPfvNVtZst8JzFvoV85NGunuNnstzacl+tcOVvVCIMrXSXVc0hsf8ACV/vB+6fi/i1zLIZdjvuMPtLadbUUrQtJSpKhsQQdwfTVpDOyYXYVUvjcw2Kt6NGjUq4Ro0aNCEaNGjQhGjRo0IRo0aNCEaNGjQhGjRoG+hCNNvhFwglV8NVm40uw6UcKaYHwuyR5/uo9ep7eet9wW4TJQlm4bqjBSzhcWA4nYdwtwefkn8fLU3v/iCmkvqolvIbnVo7LJ3ai+qvNX7vQd/LWdr9qvkeaekzO88PfHwVxRbOLyHPF76DitvctzW5YFEZhMx20uJRiJTYoAUr1x90E9VHc+p0nrtuOq19QlXVNUxFzzRqTFVhPoVeZ9T+WtRUpqY8mQ+ZSqjWXTl+a6rm5T3CfX/89NYMmlVKPEj1eqU6opgy1ApkqaUkPAHflWRgnrjtqGkoo4es43cd53nl99VczTxUZwkYnjd+lvbx7NF7MqcuWymLHSIsbOEsM9/QkbnTFTw5tW1KPHlcS7ilQKpLYLsaj09kOPoBB5VOk7Dftt5Z17ddsUK0rgtO+aAp2ZZst9h4qcVzrZWhQK0LPmcE/MKHlra8dKZKpnGVN5zaIq5reqPhPsJHMWnAG+XwipOcYOFDzB+eoH1wmcxkTi0EE8CSP056HikZpJpi58xxHLsA42SUIykhODtjI10NXf6G3jwgtziFebVWlu0Vn9FymqepKVuuA4AWo/ZGwOf39ajjrTmKxwvta+XaQxblU5TDepvIGvEb5iUqbR1IHXcdFaXdsXw/RbBuS0HKe1NiVsoIU64U+7LTsVpA6nZP1Tofi2hEyaO4c11jY7tHZ9maWbane5rswQpbwWu22KXxXqP9W/Qds12IuEWXpHiJj5A5eZZ7ZzuenNqU8OrSRwhueo3bcdz0RdJYiPNw0RpYcem8+OQBA6HYee/ppGUKhVmvv+7UOkzKm50KY7ClgfMgYH1OmHSfZ/vdbIlV12iW3Fx9ufMSFAfwpz/PXldBTsLg6bCHABwOZIHnfxXsUkhAs29u5K11Yeddc5AkOLK+XrjJJx+eqUDlTsnA04Rw+4R0cFNxcWmpjg6s0qJz7+hHNoz7N0IcpF7VUjuB4YP/AE6dG0mH5GOI5NPrZQGAjUgd6T5wT0VrZWw9R41fhyK/AkT6Wlf9ZjsOeGtacEbK+eD9NMw1v2dGzhFl3e56qmkH/wC5rw1P2cZHwrtu9YnqiRzY/wAZ14+uc5pHQvF+Q+68Edj8wWLVLzsa37EuC37Bh11x+4G0syXamUhLDYzskJ+0dyPr11ILqRbV3s285a/FGn0R6jUtuIiNKL0VRUkZJCxjc4A79Nak0P2fan8EK8Lmozh6e+xStI+vL/noTwSgVlJVZnEm163t8LLzngun0xk/y1Wf8ZpDi57HAk3c297i2dwRoOSca+S1gARyyWzg0KvH2YfBt+lyqrKrtVMqeqMPEWGUk8vMBuclAPnvrF9nKnxbcbuW/bkW/TI1JZFPQtTJLjbzpAUQg7lQHLt66jc7h/xb4fSDNYp9WhJR8XvVMeLiPn8B/mNaCrX3clVtZ62qhMQ9GdqKqhIWpvDzr5zkrV33OcEdhqZtM6eN8cbw5r3XJGtjqN40yUfSBrg4tIIHcsq/UooTKaLb9/uXLRKgkSnUNqWhKVhZwHWycBecnbW14ZWJRKzalauu8q0/Q6LEUiNFktNhSlyFEZ+HB5kgEDA7k+WoJR6c7U6tEpkZTaHpbyGW1OKCUJKjjKiegGnHx3pNYiO2zwxtuiVJ6nUuOlSVtxlFM6SsHmXzYwcZO/YqOmql5iwU7H2c7MuyBsNTwudNFxHZ+KS1wNAoBftm1SxZ8OU1UGp1OnteNT6lDV+qko+XYjbKTnrrWxqmzKksyJDq6bUW1BTU+MSghXYnG4PrpzXdaT8yk2DwZZeDtViJXOqzyPiEJteSRnt9o489vPUZv6l8Jax+lmLXnrt2p0NCmg3KBLFTDQwSjqUuEjHbm6476hptpNkDWyAk55gbr2aTwxfzorCKeanuBYs/adOdlPeFnH+oUp5iicSf6xGVhLFcZTn5eKkdR+8N/MHrqccaODNp8VaWK3TX40KtuNBcaqR8KbkjGwd5ftp/eHxD16a49gTH4KEsyWVOw30hXguJICk5+0gn/wBM6ZfCbiVV+Hbwcp7j1WtR1XNIp7ivjjE9VN5+yfyPfz00+J8TscRsfr74aL11PDWRl9Pu1adR2cR5pLX1aNfsq4X6FcUByHLa3Gd0Oo7LQropJ8x+R21odfRO46JYnHHh62vxES4qwTFmNACRCdxuMHoenMg7H8Drhvivw8r/AA5uddGrbQU2rK4ktsHwpTeftJPn5pO4PXsTZ0Ve2o6rsnDcs/PTmI33KIaNGjVglkaNGjQhGjRo0IRo0aNCEaNGjQhGntwK4ZpbSxdNwxwpZwuBFcT9nydWPP8AZH18tR7gTYCa5NFw1dnmpkZeGWlDaQ4PPzQnv5nbz01OJt2yaWhFCoakqrEpOSvtGbP3j+8R08hv5azu1a973/CU5z3nh73+CuNm0JeQ8i/AcVY4j3s+h922rac5qiQRLlhXwxU9wD+369vn0UL8xuMyqDTVqwo/r5PN8Tp74Plr2dJEZldLgrKwT/WXx9p5fcA+Wprw/p1BtHiCmi8T6IhTEyChOXF/7EXk5S4oDvg4/dO/bUUbI6KLqjEdbbzb3p6q4qqgU4MUJ65yc7hyHqVgWDw7XeVo1qoUeqMuVmmqCk0nkw461jdQUfPoAO4wcZGnHYfEOsXVwudgtQoVUrlAbAn0mW0CmoxUjlykY+FwAY6dRjG40p7uoVwcGuITFQpkpRjBZep83q3KZPVteNjtgEfIjtqVcUamm1rqtLinbTBgSa9F96mQVbBZ+HnyPJQOCfMA9dVlawVhbYhzXZsPAgZtPIjfqD2JCACEEnIjI/dSSwqxwouKh1WgInGgwKo2pyRRp7gShh0b+Kw4rYHbOM9hsN8qmkcTLysxEm37duhMykxnltxnFsJcQUAnCkc4ykHrjprSVL3y/b8kroNBS1Kqb6nGoEUFQTnqcnYeZOwyT00zEWtYHCmO3Lvpxu57qKQtqixlZZjnqPFPf6/RJ66lFNT0xLZAXl9jgNnEHjfyufNcOmkltbIDfpkotb9mcReKlQcrUxySuKf7SrVN3w2EJH7GeoHkkY1IUMcF+HwxKee4h1trq22QiEhY/I7+qvlqF8QuJd2Xoox6hNMSlA/qqbFHhsISOgIG6vr+A1DkJGNgBp9lHPM20zsDf2ty8Tr4WCgdIxp6oueJTRuPjvec+KafQm4FrU4bIj0thKFAfxkZ/ADSyqMydUpKpFRnS5jyjkrkPqcJ+qidUYGCBr2OqOl9syg4pgLHiBsgKKe/KTsDjpnTsNJDTj8poH18VC6Rz9SrQA2APTy16kDm67/PTYuPhlQqrblLrHCybV6+7Ld8N+E+yA4wOXJUpQASnBwDnY52OojfvD+4rJTDVXjBQZYPIiPLQ6pBG5StI3B9enrqODaEExDQ7rZ5HI5cl0+B7BcjJRfk64I21SofM6qTkaOmdOqJW/PPXVISOYEbK8x11J6dZVeqVnSLtp8duZTIjymZYZXl2PgA8y0deUg5yM+uNSy8bFt+l8DLWutC341wVJQSY/MVplJKlHmAP2SE8p22OQMb6TlroY3NZe5JtluNr5qVsLiCeV1GLT4i3tbC0/oe457bSf8AcOu+M0f7i8j8ManDXFe0rsSIvEyxYjy1bfpWk/qpCfUpzk/iflqL31wnu20LWp9x1RhhUKWlBdS2o+JEWv7KHEnz8xkZ21BUlJHX641AKajrPzY7X/c3I37Qu+kliNneBTfqXB2nXBAdq3Cq6Y9yMJGV02QoNTGh5EHGfqB9dRaFf3Eu0GnbeTXa1TBHygxZIypr0TzglI+Rx5aiVMqE6mTm51NnSIUto5Q8wsoWn6jTYovE2gXjCaoXFyliaEp5I9diI5JLHqsDqPUfVJ1DJFNELStErOYGIeh8iumvY7Q4T5LacLzNl8La0/Y1XFQ4iVB4O1Ivu8stLAUThnn+2cd89SfIDWutek1TjBeTDtz0uFRolDHJXqghrwHJKubZDmcAOHGPQZPkNaK/OG1dsbwLttmrfpa38hyJWIC8KZ325+XdJ7ZG3y6a0dU4g1edw+jWcGmI0MSFyZkhonxJzilcwLpPUg/jt5aWZS9LilpnAlx+be3KxHOwGQ3KUy2AZINN24+96Z/Fa8aSur1O0L7sdym06C0pNvvxEhMiOlKcIIV9lbayAdsgeROk9OpNy2o5Am1KnSoCKgwHmFPJ+B9s9vn6HcZGmvw4pLDNIo1/8Xqw+ukwgmNQIUoFanRzZC+XqUDqM9hk7AA0cSLtuSmVqt23d8en3dSa60JNG8BfwslfwsuMlOVJ8inqT33OeKOXoH9BC3EB82ZsSMjhvlcauz881Licw9MHWO7+fRRThreVVsqrquO2SXYqyE1SlKV8DifMDsRvhQ6fLI11FU4VlccOGfIpQkQpA5mnUgePBkAdfRYzuOih6HXH9y2vdVgT4Kq1BMJ6XHDzYKgQpPdCsdCNsjqMjUg4ZX7NsWvJuOjhT1JkqDdWpoV1H7Q8lDcg/TodPTwiUCaB2e4jf73eBTrgytjLwLPHzN48x6jvS24oWLWuH92SKBWmwVI+OPIQD4chok8riPQ43HUEEHpqLa+g/E2zrb40cNWHIcllS3GveaRUAN2VkfZV35TjlWntjPUa4HuGj1GgVuZRqtFXFnQ3S0+0sbpUP5juD3BB1a7N2gKtlnZOGo9VmamAxHLQrA0aNGrJLI0aNGhCNGjRoQjUj4dWtJu25Waa0VNx0/rJTwH9m2Dufmeg9TqOpSVKCUgkk4AHfXUXCa12bQtELm8jMyQn3ic6vbwwBkJJ8kjOfXOqzatd8JDdvzHIffuTdFT9PJnoNVsbqrNPse0mkQo6AtKRGp0QfeXjbPmB1J7/ADOkxVJ78VLwkSVSKzOPiTZBOSkH7o9f5fhrb3JcRq9WfuV5KjEZJj0phf1+M+p6n/y1h2RYtxXyKtIonu0iXCbS64w48EuyConIQO5H0HQZ1UUkDKWIyTG3EnnoPvzWpke6kiBZ87hlyHHtO7kttwv4exL7olYYp1fZjXNFAchU5xPKl9sDKjznvnA26Y32OzL4tcNLjvmTQ61ANOj1ZyjsNTIEuQGn/ERkEgEHIySPppCMmrUCthwGZS6nCdyNi060seh3H+emtdV72rxDsH366HXaVetGaxEkRkHE4E/ZAH2cnc7jl6jbI1BWw1YqGTROu3suRfllcE25hVEDo8DmPGf2WQ9dnELhfQI1s3pa1HqsD/8Ab0VBxL3h8v7PKSSkdsjbpntqMUyJefGu+FLecaJQhIdfCOSLAYHQAdh1wnqT+OtTYdrXHxKulqmtS33gy2PepspxTiYjAO5JUfnhOdz9dSfiZfFLpNDVw64clUehsHln1BB/WVFzor4hvy579+g+Hr10Qjk6OFo6Y6kDJt99rnM8N+/JeYsbbuJw8OK2dz3vb3DilPWpwpWh6oODkqVxLAU44roUtHpgeY2HbJ30lX3XXJDsh55Tjrqit1xxRUpSj1JJ3J1K+HXD65r8fktW/GaLcVI8Z99fhtJJ6I5sH4j5aYfCO1qQJVz27LolPkX/AERC3IJlyPHiLWCPuZCeZJx1yNxkbHUomptnh9jieLFxv1s954D6cFx0ck5F8huS4XYF7N2t/Sly25yaOW/F94IGzf7ZTnmCfUjUdQoEZGujbdlVOrW5fNkVW92rqqkmjqmrLCipuI6nIUylXRQyEfZ2Gub4rbzqFqZYed5UhS+Rsq5R5nHTU2z6t87pBJbqkaX0Iy1zXE8HR2w71USNMHg9dFBplYg0iq23Qwt94p/TL8Zcp5rOeXLSlchAOBkAYHnrR8O6jZEGY+u87dqdYaUAWPdJnhchHUKTtzA+eRj101OHF0Ku2vP25Y8WjcPUBlTzKmKeJU2SlP2gHVEALAwfx31HtOYmJzCzq2zN7Ac8rnLstxXtM0YgQc+ClNlP8STxLqDl3VVabWpaHkMLDSIUOWccqOVJxkYJOdwCOul3UbM4aSblm1a6uJlGp6pL6nVQaG2XktgnZHPg/wAuutlU6OPcn61UqFInLbQpxM+/Kv4IdKc7NxEHJz2B21RxvepL/Buzqq9b9Mh1yqNoWHYjAYDbSUkqSEjqk5SADnGqWnDmTtwnDjs3qho0F77+06HkrGYN6MgjTPO6XvE+m2HTp0U2HckysxXUq8dMmOUKZIxjCiBzA/LbGok0hT2UIbccUBkhCSogee2vObtrcWTXLht+5o0+1H326osFltLbXieLzdUFBBCgdtvTWqbG6GKwdiI3n1IHoqcWc7PyTF4LN0x+E7bFPuW6YFQuFJiz4kemNraSkBXxh1R+EchIJxnBI8tTi+LhsWnXfTIkqPdjrlrse5QhBpyHI6FYAK0lYIKxgAHGARtrMk3XdFvW29S7ivGhpvae2HA1Lcajx6W0e6uUfE5v9nfftgZNmReNSsGbAi3jxIdrMqa2nx4rMAJTHYc2TJbcCeqSMkK2IztrFyulnqDJa972AJ63Eghmlss/FXsYEcYb58PPVIviTJk1K4ZU9Mu6J1OWoFl+tNqS4CRuk/d69MYz5aizZA6ZI05uLtz8WLdamW5cNVYq1CqjKkx5ioDam5DR6KSoD4VgYPmOo7HSZRgfZJ6DrrW7Nkc+AE2tusb5eA+iqKoASb1U5uOmrZJBwNZERUZM1hUwKVGDiS8lJwSjPxYPY4zqe8d+HEew65T3aVPVNodXY94gOOEeIlIxlKsbHAKSFDqD56ndUsZI2N2rr27lBgJaStTwz4hV6xZzioK0S6bIOJtNkfExISeux+yrHcfXOptd/D23bvt16+eFYUtpoc1ToPV6Io7koT3T+6Nsbp8taLg3wyPEKm3C4meqC/Tmm/dXFJBaW6rmJSvuBhPUdM51ErQuWt2fczdWos3wJUdZQsIPM28kHBQrGyknH+Y1XyNbJO91K60jbXG45aH0OoTAJawCQdU6clKaNflOn2Wu0L6hSanGjNKNGmMKAkw3cYSjmVsWzsDnoPpiXWpSKfw5qdIpqVRa1xJq6m2ojaT4sejoc++SNlLCSSPy23OLfNs0TiXbUjiNYcRLFUZGa/REYK0q7utgdc7nb7Q36gjUW4BXDa9sX9/SG51vpbjQ3VRVNNlw+MQAPXPLkA9MkZxpWSNk1PI6IEEXxM/8uHYTmbfN4qVri14Ds+B5Jg8SLedv+/KtWK5WV0qzLaaEA1JwZLziB8YaSftqKycn0xudImnSBAnqcjr94iqJStKk8vit56lPY43x202nazP4g8Yrdti6qY/Rbd95SY1GUC2A2pJWkr7lS9sq/eONVcQa7YtbhXXb8y2KXa9XojykUeRDZIMooWUlpYA3JG+TsOvbcoZpaUNgc24sMhazRe1+JJOZtkNymxlknTxGxB371ncBb+bsW4WaLMlBVqVpzmjurVtDfVsCfIHYK+h7HUt9r/ham47fVetFj5rFLa/rjbY3kxk9/VTfX1TkdhrnChvNSG3KRNV/VpJw2rP9k52P111V7Md9SK7bz9o150rrdESEBTm5kRuiVb9SnZJ9CnXdWx9JKKqPUa8x7yPcUzVRxVMXSsFmu3cHe8wuF9Gmv7TnDkWFfy3KexyUOq80iDgfC0c/Gz/dJ2/dUnSo1qaedk8YkZoVl3sLHFp3I0aNGplwjRo0DQhMXgNbArV1/pKU3zQqZh0gjZbp+wn6YKvp66aHF6rOrjxrVhLIfqH6yUsfcYB6f3iPwHrrO4a0di0rBZEsBpzwjMmqPUEjJH0SAPppX1SsSJqJ1cfJTLqrhQynP9kyNsD6ADWSc81taZP0syHvz8Fqtm0zY2fmaAYndnD0WtlONT6tHiIebjQ0LSw247nkbSTguHHbv8hp51LhTaFmxYNzx+ItYprSgFM1NiJ4rQUe/O39kH12PTS6s3hHeN0W2zXqTHhmK84pDKX5Ibcc5TgkAjcZyM57HUns+h8aeHjrrUe15lSpS8+805XLIjug9cJSTykjuB8wdRbRqGydSGcAtvdtwL8s7/QqAyvmldLKy99Dw4KdVuRwyvq3Pd7wvqhTanGQRHrEVv3WSAB99ByF/LoewB1zpRqJMr1ysUGgJXNkSny1F5k8hWnJwpQ35Rjc+QzqQcWTaqqrFdtuiVOgyloUqp0uYnlTFd2wlAO+CMnyxjpqcWWprhNwqVe0htBu64mzHozaxvGjncu49Rg/8g7nXNM00dPeMkl5s1ptke7K282ytooJbSvs4DLUqzxOrcHh5a7nCq0ZCVzHU81xVJAwp50jdkHsMbHyG3Uq0oqNJbgVGPLXCjTWmHUrXGfSS28Ad0qAIOCNWFuOPvuPPOLddWoqWtZypSickk9zk6FbJxnb56uKWkEMZaTcnU8T704JaSUvN/BdPv1+m0q+uHNWoz0ekWTVYbwjxGEBphuYpJB8XHU5KRk9MHSX94ujh3xf/SVVhON1RuYp91pJyJLbijzBJH2kqBOPX5ak/DIxro4KXHbc+Gai9b8gVeHG8YtqW0c+IgKG6eiun7Q1ua7xTcvCq2rSbCpKYFaWj3NcyVHQ89GCuUYZcOSAAkqK8f56zsEboJXxBmIWLXE5ZZuBJ1zBsctQn3EPY12K28fRZyarIt/nqstum8NLZk+IpuGiIh6q1JKs5JSclPXbOAk41Xa1Sv5NsuN8HLAaoVIwCmZUSlUub+/+sICj+I8tbu761RarRHrrp1Nj1efAqLNBo0ucPGQ+4VoDjqEHYnJV8W+eXO2rTFWUfa4jQo0l1TSaaY8hHiqKCsNFZ+EnAx8PTVa2UuY4mMXAJIOnVtqL3Jz1cTncWCbe3TrZHLx97lzddDNYauKoN15pbFVD6jLbWgJIcJyrZOw69BtrYWBIrVGuOn3PSoi3hTqgw2pQISjncJCW1KOw5wFDfbXvFELb4mXIhZKlCqP5JOf94rUvj160oXs2y7fjOpVctSqyXZLXKQtKUHKXM9OUJAA36k618kpdTMGG+OwPAA691lTsAEhz0UliP0utcT6xRIFrUShXEt5xxD91+JMccdJz4aE58NvY5T9rI6Z1Hb2rN4VO7PEvG26bWGLRSIk+nxgUNBKif1pCDlIPw4UPhThOR21l0viNZF10OHB4p0CW9UoTYaarNPOHloT058EEn13HfA1IbVvbgpYc5+s28xc9VqTzSmlGRk5QogkErIG+BuQdU1pYXf8ASS4Cw3jhcPvcAjjonS5rx84t73KEcUIXCuVatOuOwprsGc68GpdEfcUtbY5SSsE5wAQBkEg5GMHWDZt3M0h2LTbbjwrblS8MyrhmEypDQVsVIwAGkfwgqx1OtHf9fh3Pd0ys0+hRKHGfI5IkbHKMDdRxgcx6nAA1H1ZyRgjbV3DS3pwyS55E3tyO4253SLpLPxNTzo1Mg26Hosq/+FtUkuvFxUqfAVMkFSuvx9Tn1zpicTJ0hmvNUhniBatAS9T0IdiVCmpcU4FcwKgpWwSR0T2xpJcB7Zsy67gj0uu1GXTaky+JDB50eBMQk8xaPMPgXt1zuM9xvie0TX41f4uVeTAebkQo4biMuIVlKw2nCiD5cxOqGTZ/T14YXG4BJJa2261srH0TzKrBCTbzKYNFvOk2TAf4a8TDDuq3vBS7T5tOIkBLZzhBGcpwQcYOU/LGlLxAjWM3UUPWLValKguklcafFLbkc9gF5+MfmMb51GAMdABre2ZaVw3fOfgW3TFz5DDYddQlaU8qOYJySogdSNXcNHFRkzF9r67mk8bbu5JSTOlGEDsUxuNyyKvwHo09pcSLeNNkCA8y0Al2U1lWFLSPtAJwQvzBGovazlJuCsRadelzT6dAYilmHJOX0RsbpTynog79MYONTO5aLC4SUVqNLVDqV8z0hSm8Bxmmxj9ofvOLGU57Aqx5neWDS7A4o1YxY/DWqUYtoCpcuBPxEaOOmFDv2SBn+ekTUsigfIMRZckOyuL8L7r6a34WspmxF78OV8slPrYsn+jXB2fbtAuilioV4qWxUZJLKHG1gD4QcnPh9P4s65x4i2NWbDrDVMrAirL7Xix3o6+ZtxGSMg4BGCMYOnLxUpdrcRLobo7F+xLfmUdJgtUyoxShAUDuUryAcgJG3YDS34o8JbusamtVSpvMVKmEhtMyM4pSWyfshQUAUg9j00nsWXBJeWTrSZlpbYnhY5A5cMuClrm3GFrcm6G/oo5w8u+rWPdDFfpK8uNnleYUfgfaz8SFeh7HscHU441WhR5lJjcTrJR/8O1VX9cjAYMCST8SSB9kE/gfQjSmPl9dMjgRecSh1iTbNxAPWtcAEWe04fgaUoYS8PLHQ+m/bV3WQujd8TCOs3Ufubw7RqPBJwuBHRu0PkpDZXEimVSpUSTV7Gm3DelMaSxT5UJ7HvHKCEF1Pmkfe389bxnhrCjyK9e/EgJq1YZQqqyLcpboKkpWrbxDnJSPTbAO50ubhple4N8WQWHFOKhPB6G6dkyoyvPHUFOUn1Gs29bui0Hiiq8+HdbKxVIvjvtPILnu63QQ4w4FbLAO46gbeWqySkLpAaQ2a8a58b4b/pGe4a9iabKA20uZB9nmquL0GgVm3qTxHtePGpkaorMOoUpCkgxZKBsUpGMpKcHIHke+tNa11TqHVaZesAc06lOJamtjo+ydiD805+vy1C1ErWVKPUknAwMnWwt2U3FqYD2FRZA8F9J6cp6H6HVs2l6OLo3ZgfTh4ZKbZ9UDMYn5NfkeR3Fdh8YbYgcV+D6/0UUvvuMJqFId7+IEkhPpzDKD6keWuAnEKbWpC0qSpJwUkYIPkddoeyhcq22KrYE57L1MWZMAk7qYUfiA/hUQf7x0jfa0stNq8U350RkN0+uJM1kAYSlwnDqR/e+L5LGlNhzGnnfRvOWrffZn4pPalM5hxEZjIpP6NGjWpVOjUq4T0QV2+YEVxHNHZV7w+P3Eb4+pwPrqK6d/s20nw6fU62tPxPOJjNEj7qfiVj6lP4aQ2nUfD0r3jXQd6Zo4ulmDVKuLtQWihx6KwvEiqvBtXo0k5UfxwPx0rJ8eRUa43TqWw9KUgBhhllsqUsgb4A3J2/LUkvioGZelWmFXMzSmBFYGf9597/ETrSWVMumiSE3Vb0eYHKcvlXMajeKhlSknZWQQMjPXVNQx9BT5WvrnxOnotPWO6OlDN7z/APVv3N1KOHd9t0KM9Z16RZE22nlfGwQpEiAsn+0aOyk4O5H4eRnXFerXJZVoWwmx69UXrfDa3DWkP+KZTy1HCVnfACegO2fljWkZ400i6GUweJVmUyqtnCTPhp8OQ325gPT0I+Wo1xcpk6yajMsem1mTItiYGKpHYcVn7QJTn1BznGM7EjOkfhulqm9JHhOpBza7cSOYvvGar+ltCbOv9QveEltyuI3Esv1yUqRFZUqo1mS4eradyFHtzHb5Z8ta3jHeCr1vyVU2iRTWMRqa1jAbYTsMDtndX1HlqZAjh77OR5SWq1fLuM9FIhpH4jI/+5pPN53BHQeWrGlaJ53Tj5W9Vvd8x8cuwJeXqMDd5zKqbBPUjVZHkNCEY+0Rr3ICemcevXVolUwvZqq6aZxgpTT2FRqmlyA8jsoLT8II/iA1qLwosuzuJdZt5qd+i2i+phEk5ATGdwQSQMgchAONyAR31FqdNl0ypxqlCc8KTFeS8ysfdWkgg/iNSniteyuIF0t19+lNU6QYjTD6G3CpK1I5srGRsDnpvjHXVe+nk+LMjflc2x7QcvqpxIOjwnUFMG0K5S1z2K2ht1iw7BjEwW3UhK585YIQoju4tWVY+6kD11f4CVGzn7nq/EW5bidj1yIl6RJiSEoSghzOVtKzle3whOMjI66SUuozpNJjUhct1VPirW4zHHwoStR+JeB1Udhk5OAB01h8p5BkdDqF+yWSMeMRGLLLhv8AG5J/hdipItvss65KmutXLUqwtJCpst2QQfu86yoD89YQSME9yMa8Gw16Dtk5OrSNgY0NG5Lam6t8vbrqtWBhOqEn4ubpjbXil/EDkDyydSBeK62U5Ppqk7qOemM6pLiR99P46oDiPFOVJ6fta8QqwlPf89e7DBGqmGH5CiI7Drp7BCCo/lrZsWtdD7Xis2zWXGgN1phOEY/DXDpY2/M4Beta52gWrUAQfPU44J8QV8Orjn1YQRPTKgrjeFz8uF5CkKJ8gob+h1B1trYcU262ppxJwpCxhQPkQemvBvsMa4mhZURmN+YKGuLTcaphcPHLWu/iFOqnFatqabebXJK1OltLzvMPgKhuEhOcAY6Y017vk0+s0Vu3+G3E+07coiEcvuLZ8BbhPXmdzzb/ACHqTrmdSQcHvq0oD73TVfUbKEsgkDyLaCwLR3FMxVPRtIIvfxTjvjhOxTODMe5Y7tOmVOmPrRUXYMn3hqS0pw8rnN2WnmSCPL5aXbN43Si1JVq/pyUuiSSkuQ3CFpHKQRyk5KRkDYEDbW8tjiM/ROElfsBumNvoqrvOiSpzHgBXLzjlxuTyjBztvqDgbdz6Aalo6eZoe2p61nXaeWvO1jouJpGkgx5ZZrzlwjuPPXi0jB3+WdV8pIAwQO414UncnfVkCoE5wt3inwLU2tReumyUhSVdVyoJH5kAfigeel/w4nWHCXLcvqh1KrtrQkwxBklrlVk8wVuMgjGDrN4H3f8A0K4j0+qPH+oPn3SelX2Sw4cEkfunCvpqjjVa6LK4nVGjts+JADiZUUJVgLjrPMACPqnI8tU0bOjlfS5hrus2xt2gHtz71O43a2TeMinZR7dsqfFo1StHhtQn6HOhmTKq1XmrKIBSrlW24kk5UPLIz6DSY46Vez6zeY/oVTGocGLHEd11lsNNSVgn9YhA6DBxk7nbW/40V+uyKHbdIptLj29Z9RjpeplPjPBS30lQHO8R35j9nfzOTqQzeFfD9FbHDpisVYXx7h7yiQvHujjvIV+Fy42yB8/XtqvpCKV4nncTfFYAk2AOZdmRlkDbIdqbmBeCxlt3LPkl/YVyPUC5LcvJtX+xyBEqH77R+FWf7pJ+eNP72ubXbuThC9VoqQ7Ioq0zmlp+8yr4XPpylKv7uuX6CfE/SNGcSU+O2cA9nUa634B1Vq8+CMGJUz4ym2HKVNCtyQkFG/zQpOpdqXppY6pv6T5a/cJ+ptVQtk/cLH+4ZfYrgbRrZXRSH6DclSokoEPQJTkdeRjJQopz9cZ1rdbJrg4AjRZEixsga6f4cR27f4aQFujl8OIqY7nzVlz+WBrmenR1S57EVH2nnUtj5qOP89dO8RXUU+wKi02QkeCmM2PmQnH4A6z23nY+ih4n+PVWuym5ufwSdkyXjQUOO7vVCSqQ6e+M/wCup/wXqPFenR3zYlMkz6Yt3mkMrjpVHWvGD8Ssb4wNjpfXGkNOsxUHAYjISd+hO503uN9wXVaP9HKHbU+VSLZRSGHIbsNXImS4oZWSsdTnBxnvnvqKtPSNbTta0l9/m0y9eCuNpENqMNzaMAZefmrly3jakKrpXf8AwVMGujDgLJ8Jt8g9T0Chn+LS/n1OpcVeK8ZUlAacqspqK2y3ulhkHHKPknJz550y+FlwOX/Z1cicSHDPpNv+BUG6ktI8VspUSpoqA+LmAx54OPLWHwOqEWv8arh4gOQI9PhUunyJ7cdpsJQ1kcqBgfe5Qon1zqthcKQSnB12C17ktubWDb6X8ki+78NjkTpbPndRv2mK41VuJTtJhYTTqAyinRmx0BSPjI+uB/d0tWydu517OkvVCbKnSF8z0p9b7is9VLUVH+evGwkd9aGkgEEDYhuHvzSMrsbiVXzK587nPXXq1HlJGvMjPn668Az31OuF5yndXY6rSMDONjoQByq3OvUZKfPGhC8UE4zuN9UkgDYg69cJ5c9N9ZNBo9VuCrs0miQHp858/q2WhknHU+QAG5J6a8Lg0FzjYBAF8gsAnr11srYtyu3LP9zoNJlVB4HCvCQSlHqpXRI+Z1OYHDoUa7KfTq+hy4pxStyTQ6KvxHG8AciXntkthSjv6A+Y08KZbl51CmJhzp9PsWgoTtTKAkeNj/iSFDAPmUj66o6/bkVO0YCM95+wzP05p6CgfJ8wShi8KLctZtEzihd0WIpXxCk00+LJc74yAT+A+upjAFrvoDVr8F66tmM2EKdUGW1uJX4biVK5ySSQlJB8lHz1uo9T4PWG69HpiGKpWnAUuCOlU6a8SMEFe+M/Ma1rfEC9xFWu3bJgUuAzHeUF1V5Sn3BFCUKSUIxhQBSAD2HXWffV1VXmQeRccDe4A38yrGOnji08hc+KkZuKvvL/AFfBBwEncuvQ0/5autzbrf3Z4S0OMfORUY6cf8jZOqU1HjGlsLVQbMkAgEFEx5Gfx1QKvxc5jmzrb+Yqq/8Aw6pXH9oj/wAz6vTrGN5+H8Ld0v8ApyXU+PDtaksfeEcuvrx6bITnW/ny64mOhNLEJ58faVKcWhJ+iQdR6hOX3KkNrrbFBpsZJytERbj7qx5cyglKfngnW1qcmsMlX6NpcaVju7K8PPy+E6qppCZQOr3aeO/xTkbBh+6XfEK3IPEMy6JVKZHol8xmC/BdSvmamoHYLwOZJ6YIyk79M65fmRJMGZIhzWVsSGHC260sYUlQOCCNdX1d43nORT+R23rzox95hIdUFJUP3VDZbZ746fjqD8YbV/ppQn7vpdPMS6KUA1X6akfGsJH9okdyAMg/eT6jW+2JXmnaIpMmndwPI/tPgCqzauzMTemjGe8JCgggDXoQCc6tg5TnZQI1U18IOSNbCyzIXvKd8416kDf0669yd+npo6E+uvEL0EdeoOqSdiTt5aqOdeb+Y0IVlwBQKex2OnFxRzd3Aq0L6A551JUqjVFfc4+wT+A/59KBQyDknbrpv8D0/wBIeFHEeyFAuOrhpqkRH/Eb64+qUarto/ltZP8AscPA5H6qaA3JZxVnh/elIk2jDg3ZY1QuNu01e8xJkRfKIzalZCXs7cnMNs7em2vKFS7v4l3dWeKECuQbRYRK8JEyTIKA2opCEtIUBknlIBO3XUc4RXHQKaa/QbqdkR6JcMARX5LCOZcdaVcyF47jOc6lF8tU+ZwtpVgcNGaxc8KNLcm1CpNQXA246cgJG3UZ+mBqumj6GdzWNwlxtiNy0NObtcgSd29MROLowXHTdvvuS9r9Fq1lXuabXG0ibGfStxaFcyXEK350q7hQOc6evsp1RMO6brtUq/VuBuoxxn15V4+ik/hpJcTblqdz1OAarS00yVTac1T1Nnm51hsEBa+bfmOdTTgRUTC4y2tNK8IqkNcNe/UlBxn+8E6YronzUJ6T5sO7S4z87KwontdTSMb+lwPjkfRRv2wKGKTxnmS0JIbqsZqYNtubBQv/ABIJ+uk7rqX27aVzRrXriR0VIiOHH8K0/wDf1y1q12JN01DG47hbwyWcrGYJnBSPhjGEviBRGVDI97Qs/wB34v8ALTu4wOFVFpsMHeTPRn1CQT/npScD2g7xIp5P+7S6v8G1f66anFNXNXLYj9QX3VkfIJ1XbTOLaEY4C/1+yuNix4gBxcB9Ev2aZNuC9P0RTm0uTJkoR2EqVygqxgAnsNjp320xxjs+gpt2r2HHuyitH9THeWh7wh5JIJPL5Ag47aTVn0+JWb+ahVCtpocd+U4FTyceArCuU5yPvADqOvXUwvKHxY4bvoW/cdWXT3B/V6jFmLdjOjtuSeU+h/PS+0R0z2wAt0vZwOZ5EEZ8tVJUP/5Mshv8x07eCu8WrxvKVQkUKRZX9DKCXQVxWIim0vuDcBSyADjGcDy741c4dEUj2deINcPwuznmKa2rvvgEf4zqE3RxEu+66W1S7grjtQiMOh5Da0ozzgEZyACdieupjIUqL7IsZJGP0hc6lHbqEA/+Ea5dTGGCOFzQMT23tc776nPclRJd7n30G9KZHXCfpq5k98atIxvvvnVXReNaEpIaKsKGMjfXqUg9uvlqhBPxbDGfPQlRT0ydvPXiFe3SkAgb77ddHMPs751aKxtzDP116CDnyGvELMo1MqFcqsekUmK5JnSl+GyyjHMs9cDO3bTPjcOJXDufSajdV5RaLOlSUNLiQ5RS6iKc+OpbowUjkBA5QckgA6gPD+44Vs3fGqdTgN1Gncq2ZkdWMqbWMEpz0UCAoHI3HUaYPDmv2jIvS4Kiy3baFyJql092vNvK93Z+6UfayfNKiDnortqp2i+dt8I6gG4DPlfdx0T9FC2Qi2buCZdu3hHlsP0Hg/abIYaKfeKlNSWI6CrcLUD+seURvv11mDhc5WHPHvu6qtcbp3MRtwxoafQNo3I+Z1pKvxLtezYVQmQJ7l13HUXELfcZa8FgqACEIT+yhI2AGT1yd9YldlXjcNMbYcvunszJ3IGKNbzRU58ShnxXSeZASkkknAGNYySmqWuxR/ltP6jcuPHO1+/qi2qvHR9ELSNJPDQJiNKsWw4fhtmgUBtCdwFIbWr578xOoxL4p2GpUhdGh1K4ZBU46tFPgrWjKkgLJUQEgEAZ/HW8pfCzh9RQHzQob7/N/tVQV47i1eZKyRn5alrIgxIxZa92jsAYKUlKEY+QwNU+OnuXWfITvJt/+ifFMBkhGVh5pYxuKNyOSkNJ4ZVgpcXyNBExoqJ8MOjbH7BCuuto3xLeRlMywL0jr78sAOj8Uq1uqfXbLj1UUuPWacZaQnCC+kn4U8gAPTITtjOcakyfiRlo5T5p3B1zUmFpH/HsO13qSpehlb8zvJQ+l3m7VnwzEtO5EEndcuGI7afUqWr+QOt3UqrT6TG95qclEVv9ogkfkNbFwKwck6tkYyD06EaqpHRl4IZYdufj/CnYDbMqFXfQGLzZgXJbFaaaqUAEwpbKgptZznkVjfr+GTkaLeqEmt1ATVRk0m8KWgNVCIr4US2fLPdB6pVvynbodVRrfk2rccmqW+14tJnKCptORsW1/wDasjoT5p2yOnbW8rVJYq4jVCM8YlRjjniy0o+JIPVKgftIPdJ/I6vRWxxtbHiuw6HeORHD/amccsO7ckF7RHDMUZarvt+KtFJkq5pkZKcGI4o/ax2QT+B9CNJcE8xIx1xrvWGVVCluRKtDbHOgtPsq+NtwEYOPNJ9d9cn8b+Gz9i1v3qAhbtBmLJjOHcsK6+Co+Y7HuPUHWs/DW3hUD4WY9YaHiOHaPNZPadB0ZMrNN6gCFbAnrqrIxv8Ay1ZCgRgY+ernNskAnP5a2CplUc+YIOvQAAQNUpA5em+gHoPXGhC8O+mh7KtQEPjXTIjh/U1KPIhuJPRQUgqA/FOlipIAPTUn4Oy/cOLlpygcctVZST6KPKf56Ur2dJTSN5H6LuI2eFaoVBhO8Xots1TCIZrghPjPL8AdIIz6gY+uptxR4qXzSrwn27Rn3LWplMfVHiQojCW/1aThKiSN8jB2231E+NkU07jJdLaCUqRVXHEkHHKThQP56eNiVTjHUrWh1OsN2bHZU2BEm19vEhxGPhO3n5nBPXVRWSMDYqmRrXAtGTjvNjcZG6bhaTijaSM9UueKb9Wr/Bu3bqu6IG6+ai5FjyVteE7Li8nMFKTgZwRsfr31ELOn+5SLRqiVcpgVltJPcJ8QH+WpB7QdP4lJqkKrX7IizormW4MmCoGKjuUpA+yTjO+5x1ONQFlxSbUccSTmPOQsH8P9NOUUbXUgDSCCTpoL3yHYrGheekmYR+g99s7rpv204CZPB/3nGTCqrLgPkFBxB/6hrijXeHtPtCbwArznXDcZ8fR5s/564P17+FX3oiODj9AVR7TFpgeSn3AQf/qEz6Rnv+nTH4nb3fbQzjCHj/LS24Dr5OIsVP7bDyf8BP8AlplcUklNzWy6NvieRn/l/wBdeV//ALk3+30crXYZ+T+4fUKG8P6XR65eAgXDWE0alnxnZEs4PKlIJwM9zjA69eh0z3uMFv2ZSl25w3pD9QhlWXJladW4lwj9hrIAH4fLSy4eWuq778YthuY3DVMfcT4y0FYRyhSugO/TUi4XWfalYcuh+7J09mHQI3jkwsBS0pcKFHBBJ6DYeeoK5lO9xM5Lg0DqjTM2B5+Kge6Rsrmt3k5rWcRuIVQviPCZn0aj08w1rWlcFjwyvmAGFbnbbUnuwlPsoWckferckq9d3NaribbdnRrRol02M7U3KbNlPw3/AH8/GHEDIwMDG2fy1sq+sSPZJoK0EExbjfbPpzc/+uubxFkHRNwtD7WO49YfVREPDnhxubJRJJx6nXilEOfaGdUEkjGcazKLSanWZoiUiDJnyT/u47RWr646fXV85zWDETYJIHFkFjo2BAPfWXS4MypzUQadDfmSnCAhplsqUo+gGnBYvs+1ua83JuyU3So3Ux2FByQoeRP2UfmdPOhUOzeHVAkOwIsenRmm+aRKcPM6vH7SzufQdPIazVf+J6aA9HT/AJjzw08fsrSm2VNL8wsPNI22/Z1uWfFQ/WavDo/MM+CEGQ4PnghI/E6ltJ9nO3ox5qpcVTmkdUstIYSf+o6kUas8R7oJqdAaplFpC94xqCCt55PZfKPsg9tSi3WLjZZK7gq0SW8R9iNGDaE/Ukk/lrL1+29oMacU4B/aNfG3qr5mxoIhnYntWponCrh/SU80a3Yj76R8Ls7Mgg+eFHH5aivErg45czrMuNWIrUhlBQhAhIjoSnOQAWx29c6awcxo8Qntqhh27WRSdIHknnn9U5HAyP5QPALnyP7OlRMV9yTX2DJDZ8JCStQKuwKjjHz31Hf6WcVbJCqK74zXJsFuMJClAdPjKTzfPJ11OHNe8wWnlWlKh+8AdWkP4qlcSKloePC3YuxG1pvbwt9iuNKxO4gXTID0t6fMUDlIwt3l+QAwPoNYyqFfJ+FcKon0MRz/AE12s2oNp5WwlA/dGP5a98ZYyMnTw/GAaLMhFvfJSh9tMX+R9FxT/RS8W2/GNNqZ23zCc5f+nVlut3TRMgSpcbkOD4UhxvlPqAdvw126l5XdR/HUI4y2nT7hs+fM91bFSiMqdaeSkBSkpGVIJ7gjP103SfitlRKI5oxY5L3pCeqHObffcnPsN0luGPEluFVBOu2pVKsNNpyy0ZZPgOeZbURznHQ9u2uhbUr6blpyanGpcyHCcTlhyTypLw8wkEnHqeuuKGWZcFJmISnlbdUy6ladx5Z74Pnpo2lXrstqjUapGrvRrfqSyQIq0yPD5VYcTyrGErHXl09tvYcVQ3HHYE6fYBR0bzV/lSdWXvsQN4XTSumqB56opj0eVSo0mLMM1h1sLbf2/WA99sDVahjXzCeJ0Ty07l6OaqQrB1YrdLpteo8mj1WOiTCkoKXG1fzB7EdQex1XqtCsa8ildG4OabELlzA4WK5A4r8NaxYlRWtSFy6K6r+rTUoyAD0S5+yv8j21BwcfL5a76fbYlRHIsplt9h1PK406kKStPkQdjpTXd7P9rVUuybfkv0SQrJDX9rHz/Cd0j5H6a+kbJ/GMTmBlZkf3DQ9o3eazVXsdzTih04Ll8udh31cbydjjJOphffC28bP53p1P98gJO02GC43j97bKfqPrqEJVzDIOQPLWzgqIqhnSROBHJUz43xmzxZX9t9biwSU33b6k9RU4x/8A9U60aD12GPTUj4YNGRxKtpgDJXVI+3ycSf8ALRUm0Luw/ReMze3tUh9onkY4+3CpwBTXv7K3B5p5EFQ/DOrHtEXLHuPihOdgVmPUaQyyy1B8F3mabSEDKQOmebOdVcc3RO473EpC2gTVENAuH4BgITlXp5+mmjeNXvu3Wly53CqyqvTMkidTonjNKT57ZUB8xqlbKIWUzsILsFgC4Dhx3ptrBJ0jb2z4XStte4qeeB14W1WKohT5kxH6PEcJUoKCv1ikdgMdR89RBhGLJqe+cPt/y1Mrx4lUe4rZk0lnh3blJlPKQROho5XG+VWSB8PfGOvfUMCj/QyckfflNp/LVhTMcA5zmFpc69rg8Bu7E7sx4Ers72Y76Lrvjnhz2da4pXekMK+vM0dcFHqdd6e0CoRfZ3rqTtinR2vqVtDXBZ6nS34T/wDTSf3egVVtT/sHZ91LeDj3g8SKOScBbqmz/eQof56cHFlBT+gJg/3U4pJ8uYD/AE0hrPl+4XVS5hOAzMaWT6BQz+WuieLLHPZch8ZzEfbeGPIK5T/1ak2qMFdE/jl78U3siTC0ngQffglxbVbdtHiSzX2G/FVT6h43h5xzp+8n6pJ0x69YnDu8KpIuG2uJNPo8Oa4Xn4M4BDsdajlScFQOMk7H8TpR15af02p1fMlp8NuEgZIBwCR+GmnSqJwVeqsek0WmXZe9UeVhptIEdpZ7kn4cJHc9NQV46PDMwuDrWJABFud8u+43pqsjw1cjCBa/ZqtJxduG2GbfolgWfL/SECkOOSJU47e8SFjBKfMDfptuMZxqRcKLYlX9wBqlqQpbEaTGr6JKVvZ5UpKQT036c2r/ABtnWDbVsLs2j2tSGbge5FS3IY5xBweblLpHMtZxjG3fPbVPsg1Ys3HW6IVfBKiokoT+82rB/Jf5araiR42UZ4WkFpDgTa5zzd5lRRsHxQY46i2X0UstP2fbVpnK7Xpsutvjqj+xZ/BPxH6nTSo9OplFhph0enxYEdOwbjtBA+uOv11mOq6nz1jqJzr53W7Wqqt35zyfp4aLSU9JFEOq2yqfecS2pTTRdX2SCBn6npqKzbTcr9QamXTJTIYjr549NYyGEqHRThO7ivwHpqUJBxnVewSVKIAAySTgDS9PVSx/9ep37+5NDq6KofZwNsbAaoIJ1F7g4jWfQ1Kbk1ZEh5P+6i/rVflsPqdR6icYIFauWHR6fRpSUynfDDzzqQQcEj4RnuB307DsasnGPDlxKmZTTOaXBpsmPy5GjGBpaIvCXS+HFuXZhchhqUuLUWkndWSpJ+oUnI/89MSiVSm1ynN1ClS2pUdwZCkHdJ8lDqD6HUVXsqWBuK1xcjsIUViBi3K8emgZ7aveGSemvUoSlJUogJSMkk7DVeyJxyC5xBW0g6wa7VYtGZiOy1hKZUxqIkk9FLJA1Hru4m2tbyVtNyv0pNT0jxFBQB/eX0H5nXP3FbiXW7li+DLdZhsNuJdjxGR0UDsoqO5I89hrSbK/Dk9VIMYs1Suhe2IzP6rRvO/sXUNyVRFHiRllIW/LltRI7ZOOZa1Y/ADJPoNbNfu74ehrUkhTZS4gHflVkfnvrk+ZxgrlVn0OoynYy3KPzuNNlg/rHijkCl74JwTg7DXQXB1iW5ZbNcqkszKrV1mVKdJ6blKWx5JSkYAHrqTaOw37OgEjzn639B9Upja/5XA9iUHFy0Ut8QLgjQ2yhMmls1NhoD7aG/1TwA8wAF/Q6jfBqXHlu1DhxXnUtRKovngPLO0eakfAr0Cx8J+mnfxb5KbeNi3GtseCmorpUs9lMyUFOD6Zz+OudeIlAk0e+J8FsluRGWtLRScEltWQQex5cEeo1rNj1HxlK2N51brwLTb0B70u7pXMvH88brjsOo8UzuFl4yrJrb9rXJztQPHLaufrEdzgn+A9/wAfPT8+BxAcbUFoUAUqByCPMHXPDzjHFKyzcdPSk3ZSWUoq8ZP2pbQGEvpHc46/UeWfOF3E+XbIbplVS7NpAwEAHLkf+HPVP7v4aptrbINXikYLSDUcfe5aBrWbShFTT/N+oLoQp1Tg6s0Os0mvRBLpM9iW0evhq+JPoU9R9dZqkBKSpRASkZJJ6DWIkpZGOwuFiq4mxsdVaSdVJWemdY9JnwapD97gPpfjlxSEuJ+yopUUnB7jIO+sktnrjXBjfG4hwsUX3FXA7nZRyO+ofdfDGx7mUp2fRWWJCusiIfBXnzPLsfqNSnBGgKI1PT1s1O7FG4g8lFJBHILOF0h697OBSVrt+5uYdUtTmcH5c6P9NYvC7g/eVv8AFSgVGqwY6qdDleM5IZkJWkYSrl22O5x210M2s6x7mq4olr1OsLVgQ4jj2/mEnH541ooPxPXzNMDiHYssxnnlusqyXZVOw4wLWXGtfjv3jxdqsSn+EJFUrDyGS6vlRkrOCT2GBp1W/T0cP+HUehP8WqDblTRVVzX3Y6vestFHKGg31O4ydsaQ1nPW2q40PXk3UnKasOKe9wwHucjYjJG2Tk6nbdkcHKyOehcSZVIdUdmKtDAx81YSPz1uNoMBDInkhjQNGYhcZa5+YVFTHNzxa552VzjfdPDqu28wiilFSuZL6S9VWKYYbbrYzzZTnBJ27agdIh+8USmRACpU2rttgefxAamvGq1qRZVlWhRI6qdUKlLMqY/VYzePHaJHhgHunf8ALWu4UUwzr+sOldQZgmOp9EnnP5J1PSPjiosURJaMRF+V+ywyyFlZUgdime4DJtvEgJ9+13IETgbVmAcePKjMJ/8A7eb+SNcL67B9uSpeDw+otMCsLl1MukeaW21f5uDXH2p/wvHhob8ST6eiodpOvNbgF6kkHIOD211M6Bc3DhRR8Sp9MCk/x8mf+oa5Y10ZwCqnvtiNxirmcp76miD+yTzp/mR9Nd/iCM9EyVurT9f5AXey32kcw7wltOT4tJpcxRyS2phXoUnbTr4eXTwttfhmy1/SCbTbgqDX/vJ6EwXJidyC2lZTytjYYxvvnrvpVXLC9zm1+jJR/scoSo47ltW+30OrnC2xalxBrxplPkMRmWGw/MkvHIaazjKU9VEnt+Ol6uKGopsUzy1ozy4ajirraDn9LHKwXxNt3jI/RTejVbhnLqqaPZvDCq3PVJRIS9UJeSSeq1bkAZOSo41DeE82RZvGWB+kUiMuPNXAmIJyEhZLat++Dg59NOq047NJjV+y+HlvVqnvqpbqmrklRFtrlSkYISCpIwkjIHQZ6DvrnO46JctFcQ/cNLqUB+WVLQ5LQpKnVA5UrJ6nJGdJ0BjqOlhJsHC3WddxuDnmbDsGfFIz4oi1+8Hdou6nxgnVgdd9aHhRcabu4f0urkhUjwQzLA7PI+FX47H66kXJgnXyeqpnQzOjdqDZa2GUPYCN60lUl1xayxQ6ayV9PeZqylpPySPiX+Q9daKZYD9YSp+8bqqE1kDmXGjqEaMn6DfHzOt3eF4UO04fj1KTzPrGWozZBdc+Q7D1O2uf794g1u7XVMur9zpufgiMqOD5FZ++fy9NaPY9DUyNuzqN42zPZf0VnQ0U9QbsyHH7KQXfWeHFCC4NpW5AqkobGXK5nWUH90KPxn8vnqAUypy41xxKw0kKksyUPIQ02EglKgeUJSMdsYGt5ZNiVO4WnKhIeZpNEj5MmpSzyNIA64zjJ/LWxqfEu1LLCqfw5orU+YkcrleqLfOSfNpB7fPA9DrWQsI/KiBe7fc/U+ibrdqUWyWGMkvceamEcUugV2rWVc4XGtW7j7/RpbwKRHeXgqaUT9lQVgjPcDz1BK9bN6cP6utxgz2Wif1U6IVeG6nsTjp8laXF13Zct1Pc9wVubUADzIbdX+rQf3UDCR9BrcWlxQvu24zcOm3E+YScAMS0CQ2lPoFbgegOmRsmojbiBBJ+YZ2PMZa21yz1WN2f+JTSPcC27DuKl7fFC/Ut+GK86rHcsNlX48usea7e1xxFy6pLqK4KRlb8t0sxkj1KsJ1MBU+L9dt4Vm1axadVikfrV0mEn3ln0W2tPMk+mPx0pq/DuSsVIrua4KhOkNnHK+T8HoEq2T9ANQ00MZcflaRwzPhYLUU21ZKoXoqYX4khaqr1FDLxjU99t4DZT6UkJ/u53PzIGpjwDotkXBcq6Zd65SJck4hK8QJadV+wVHcL8vPpt30Ueh0tDJQ4yXFn7xWeb6Y6a1qWmaTVGky3XVU6QrlWtv8AtmcHZxOPvIOFA99x31bSNbNC6KNxaTv3qn2xR7WhIq6hwIG4aDu9U1eLfBlun3VRINrh1TdXcW0EuEfqihJUcq8sb567HrpkcK7fvuzUIolVMCr0Yqy0+w8UuxyeuUqA5k58jkddYtB4nQYVIp7d7QJ8irRk5hzYEFclioJKeUPMrTsCpJwpJwQSRqzc3FG40xi5Ct+FbUVQ+Cbc0tLKiPNMdOXFaxlT/U6mIUr2ggbzvN9QdfDwSYq4xd18zr/K2PtGSGGuHLrampC5KZcZ1hTbRKW1pdGCpXROdwO5z00rvaMZcb4npmJaUkPORuZXLt4im/jTnudgSPXVh2/YFTrcV+r3Gq6pkVwSGEzR+j6PGWk7L8MAuvEdhgasXVxHiO1B2rmU9dNwqZWxHmSY3gU+nJWCFGOwfiUrB2WvHngnVtsrZs9EGNte1ydd9uNrab7cgVA3abYZHPO+w8DdQGiVap2jdv6UocoxpUR9XKRulQPVCh95J6EabLZsvia371RpMW2rrWMv0yQvlYlL7qaV0yT26+nfSO3zkqUTnJJOcnVpxOdu/XOOmtDUULZ7OBs4bx68VW0u156OpdNAbAm9k0p9pXrb03LtGqsN4H4XY6VHPyUjWc7B4g1OmqXVZVXYpjYy49UH1NsgevMfiPoASfLUEonES/aGwI9Lu6sR2R0b9450j0AXnGtxD408QmnR+kKw1WY5Pxx6lFbebUPwBHzB0i+gqtRhPiPT1WnH40xWxxC/FbCnXhctHZbiUquzGYrGUstpICAMk/ZO2p9ZXFW85bxju0ePXeX7SWSGpBHmEjZX0GolSq7w3vdzwJ0f+g1ZXsl1Ci5T3VeoO7f8vXWLeFm1+0JLTk5k+AohUadGXzMueRSsdPPz1Xz00Mh6OeOzuY9Rr3LSUtds3a7Py7Bx45FdB0C8qRV1CM4H6ZOOxiTmi05n0zsr6HW/UhXXOkDaXFqfEabgXTFTXYKSAHHAC+2PmdlfXf107rXr9EuGnpkUWY2+2kAKbGy2vRSTuNYja+x3U7sTG9XxCrKqklpndZuXHULYtAjrpa+1BWk07hc5TUr5Xqq+hgDuUJPOs/kB9dNJDRzgDXKntS3GatxBFMYVzxaOx4OAcgvK+Jf4fCn6al/C9CaivZwb1j3aedlQ7VqBHTnnkozw0m2LFensXxQKpVm5AQI7sF3C42M8x5QRnOR+Gpamw+FFyqWLU4n/AKNkKyEw60zyFJ8ub4f89be4buqHCe37Wo1pUqmtKqNKbnzKk/G8VUp1e5SDkbJ229R9bQqlD4x2fcCapbsKl3dR4K6gzOiI5ESW0faSsf656gjuNbmSaZ5+Ibiawm1w4Hfa5YRp2G6z7I2D8t1i7s9VBOMMmsvXRCtyryaXIdokJmnMOU3JZUjAKTk9VYUM+umJ7NtJ9840TJoALFEpXhpPk45hA/Lm0lLYjpdqzbpT+qjIL6vLAG2uovZDpC0WPUrkeT+vrdQUUE/9m38I+nMVaY2oRTURYOFu86+qsKY2pC4jN7vJv8lKv25awJN8USiIVkQKeXljyW6s/wDdQn8dc86nPHu4E3LxduKqNrK2Peywwc7eG0PDSR6EJz9dQbV/suD4ejjjPDzOZWZqX45XORpneztWBDuqRSXFYbqDPwDP+8RlQ/FPNpY6zKHUH6TV4lSjHD0Z5LqfUg5x9empqyAVEDo+I/0uYJOikD+Cf/FCAzFrlLrpADckGDKP5oP4Ej6agVFqdetO4HxQajKgzSTH546sKWhRBCfr8P104K/Ej3fYrqYZChMjpkRFdwsDmR9c/D9TpLVUOS6dHqxSUuY93kg9UrHQny1nNmOEkRik3ZEHy9QtZI0zUrmt1b1h2b/upvU7j47xlKRImXmzg7gsOf5J1ZdtfjFfduv1asfpOVTKa05JQuqO+H9lPxeGlQBJIGPL11N+ClfvWuxahc903/UYVp2+kKlEOo531gZS0Ns4Ixk9TkAbnSq4pcT7ovuryVy6hJj0hS8xqe24UtoQOnMB9pWMZJzv01xTsmdOY442At1cBpyGQztzyVQ5zBHck57lPPZHu8U+45VrS3MRqqA7FydkvpG4/vJH4pGmRxV4rM0SVJotAbS/Um1cjz7if1bB8gPvK/IeuuUadKkw5sebEdUxIYcS604nqlaTkH8Rp+3jTf8A2h2lTeIlvRS7UHimHWIbCeZSZAwAoDrg7fQp9dI7V2VTiuFS8ZOy5Yhx7R5haD8L1EDpRDUabv5S2mSJlSnuSpj7suU8rKnFkqUs/wD520wKRaNGs+itXbxKUplhe8CjoOX5auo5h2Hp2746a2LbNv8AB6ktVi5ER6rdz6OeBTQsFMf99R7Y7q+ifPSTu25KzddberFbmqlSXT32S2nshCfupHl+OmaaF9Z8htHx3nkOXPwV1t78TiIGnpPH7Le8S+I9bvd9DEgN0+jMHEWmRtmm8dCr9pXqenYDUPI3wcbnvoaT8JJ6YzqkjJPX66voIGQsDGCwXzx8jpHYnG5VHKCVY28tteEYGB0G2riRy53J14BjJxnPY6mXCzberNYt+oipUOpSadMT0eZcKT8j5j0OdM2LxunVBkM3talEuQAYMjk93kH+8nIJ+g0pdzuU41cbTlJONKzUcM2b23PHf4qaGolgN43WTVF4cI5KiuTZ1z0/O5EWpocA+XNq771wMqauVNauajOrwMz4gfb26AlGds6Uqk5B3I1hyNsgZ276X/pkf6XuHf8Ae6sv6/X2zkv25/VN6vWrctt2xKr9h3e7ULeSrmfXSKgtLbYUcFTjQIUjqNXeDvDCPetwy3qo88/GigKlPuLK3XFK6AE5x0O5z00paRVKjSpC36bOeiOrQW1+GrAWkjBSodFAjqDkanvDHi3WrIXMMemQ5qZTaUuJUtTe6c4UCnodzqCopKxsDmwuu479D3p6j2tS4JHysAkIFsstc8txTW4sWVZNvUyoxIMNKG26BJkSfEXzqacSpAjLSTulanCU4H2hnbbXNjSPhBwOm+pRfN/1i7UKjPsR4EJbofcjxypRecGQFuLWStwgdMnA7AajTX2cY6aZ2bTS00OGV13Kp2hVtqXgt3C1+KCoJyEgenfVtYVjrv6auqHcD66tq+ySN9PhV6tLTj7W5+erZTnJ1eXkbDOOmrYxk47a6XittDJIO4zqf8OOJ1atNpVJltorVuO/C9TJR5kAHqWyc8h/L01AkAcxByMny1d5SAcjJPXUU0Ec7cEguF1FI+I4mGxCesqy6JeFIduLhpKMltG8ujvKxJinyAP2h5dc9idQWnTqnRKn7xBffhTGTylScpUCOxHf5HURt6t1W3qu1VqJPfhTWfsONKx8wR0IPcHbT0tqs2vxjQ3T6uwKHefIeSRGQS1MCRkkjz7kHcdiems/VU8lGCXdaPjvHbxHPxX0HYf4rDwKesF+fvVSy3OKE9rhZVrprkFtDkD9TGdRsmW8RhICe3xEZxt11zdakal3DdQbuq4f0QzLLjjs9bRc/WnJGR2BUdydgNTj2grkgLmQbDt9YNHt0eG4tCsh+VjC1Hz5ckfMq1seDFv8Jq9QG4dwSnjcylrPgyJaorTgz8CELHwnbz3yemoqSGOgpn1OEgvP6Rcgbjn496zG06hlZVkRWDRoCt+GLmtGz2qPc9r07iLZTQ5oc6CvxFR0ehGSkfy/axqB3DxItuNbVRofD20E2+mpoDU+Y6+XXltZ3bTucA99/ppiv3FT+DlRUprhjcdPaWcB9NaU7EeH5oP1AOk3xMueJft6ioUu3I1DS8hDXgs8pU4vJ5nFlIAJ38ug17s2Hp5McjOprivYE82hxF/dlBLiyjYescufcVq6Oy8mhLaioK5tXkIiRk9yCcfmTrsK6ZMbhXwJke7qQlVHpYjxz055ChyJP1cVzaSns8Ws1X+Kjc0N89KtVkKSTulclWyB9N1f3RrL9uS7wEUeyIru/wD8wmgH5paSf8avqnUtU342tjp92p99n1TW0JBTtwNOTBhHbv8AP6LltRKlEqJJPUnvrzRo1s1k0aNGjQhPn2c7kEukSLckOfr4Z8aNk7lpR+ID+FRz/e9NU8R6U3S7pdBb5abXkFWQPhbkj7XyycH+96aT1n1yTbtxw6xGyVMOZWjOy0HZST8xnXT1epsG97M8OK8kplNpkQnz9xzHwk+XdJ+Z8tZWvj+CrBN+h+vI+8/FaPZVWQ0cW+Y95Ln56ROiR5FIXIebjuOpXIjhZCHFozyqI6HAUcfPWvAHOfy1J7kirlwTLda8GowVGPPZPXKdub8tZfBSzP6c3/Eo76logISqRMWjY+EjGUg9iokDPbOrN9THFC6Z+QGZ9+7qGuoTHOBHm12bew/ZaWhUCt1jP6Jo9QqPIfi93jqWB8yBjU+4R3fWeFd6IRW4E6FSZ2Gp0Z9hSDgHZxIOMqTk9OoJGuoq8J9uWU9HsmhQ3pMVoCHB5vDbO4B8snGT1yfPSm9ouqs0yFbUurQY65VQQRV6YlfOlxoJTlST91aFEhLgwc7bjbWUh24dqP6B0YwOuNc8he/LkeO9MGgFO3HizHgldx5tqsUi+5FUnzV1WDWMyqfUSeYOtHcIyNspBAwNsYI0vxgJO2nXadao5984P3xM8ShPuJVRKurAVELiQtlWT0SoKHoCSDsdlnxAs2uWTcL9FrjHKUHmYkJH6uQ3nZaPTzHUHY6vtnzkWgkyIGR0xDcR6jckJ2XPSN038itICACOg6apWpJ668C1FPLkYzrzCep7dzq0S69Ck48teJUCT1Plo8QYOADobAwRn8NCFX651faR8B8tY3KN05UBjWU0P1QGemvChW3P7NWAcAdda59RUACdbBxQLZTvrXO/a101eOVTYA1ebA8xuNWWwPPtq+1jqOw0FeNVaEgjV1OUjZOBqlBHN0x56rJSc4OfrrldK0rPN266oUpW+4+mqzjck6tYyeuvQhByTuc4P46pUnCjkDOqsYwTgj0OqFbbb9Nerwo1UCMEAH8dWk5AO+q0KJBwMfXXi8C9GCeVKSpROwxuTp2Iaa4NcPVPPFKb8uKPhlvGVU6Me/os/wDVgfdOsWwrap3Dy3GuJd8RueW5tQKO4MLfd6h5YPQDqM9Bv1IGp3wCt1y5XpXFK7sVCrVCQv3FLiMtx20nl5kA7ZyCE+QHmc6zO1tox9GXOziaf8nftHIauPcrOjpiXAfqPkOK59Zs+7X4RnNWzW3Y6viLwhuEH1zjfWnKFIcUh1tSFoPKpK0kFJ8iDuDrumXMuRy8olKaoMaTbj8Vapc5b3xoc3wgI7g7du/UY1zHxARDr9y3TRI6xJk0Zbz9Kmc3M49Ha3djLV1WEjmKFHJHIU5IIx1srbj61xD2gCwORvlpnz8MkVdC2Ft2nNaO3eJ950Oiy6IxVBMpkmOtj3aagPIa5gRzI5t0kZyO3pqP0OOadSn6ytKlrx7vDTjJWs7Egaw4MF6dMaitHBUcqV2SnuTp1ezvaKbuvpFYdj5tu2iBHCh8L8rqn54+0f7vnq1nMNKxz2tAvmefDxTWzmmNhqZN2Te3j3Jx8HLbicMuEgdra0x3wyupVd09Uq5eYp/upAT88+euHuI10S7yvaq3JMylc58rQgn+zbGyEf3UgD6a6W9tbiCIVJYsCmv/ANZmhMmpFJ3SyDlts+qiOY+iU+euSdc7BpXWdVyfM/6fz9lT182J3RjQI0aNGtCq5GjRo0IRpyezveIYkG06g7hp5RXBUr7qz9pv+91Hrnz0m9VsOuMvIeaWpDiFBSVJOCkg5BB89K1lK2qhMbt/kVNBMYXh4XRfFi33Yco3hTmfFbCQiqxwPto6B3HpsD9D56uezG/CoXFks+Kn3SswHGobhP38hYR8yEka2nCS8495W6pqZ4ZqUdHhzWVDZ1JGOfHdKhsR2OfMagV5Wy5Z9ZS02663RJb3iQJKVHmhvA55CrsR1B7jfsdZNjHSxvoJjZ1rfbw1HELXU0rJmhp0OYPA/Y7+BzTr4t3peL/EmBw5sV6JBnyG0uOTJGNypJUEjmBAASPIknYa50vFy5p93zItemP1OtNv+6KPP4nMtKuUIRjbGegHnqU3XdkK4HoyL7ps39NQ0Btus0l5DbkhofZLjaxyqO/2klJ1p2rho1CC3LSpsxNQWkpFVqTyHH2QdiWUIAQ2oj75KlDtg76n2VQ/BxhrWC9rE21PHFrblZVleXdI5khIsdP49Vb4l+Ei7FwUuIdNOiR6e4tO6VOMspQ5g+QUFD6andi33Qrstprh3xNWr3Vv4aRXDu5CX0SlZP3e2TtjY7YITw9T+OpVSLBrtS4fVW9AmPHpMAhPNIXyGSc4UG87Ejb5k4G+nqmCIQtbK6xuADvB5JKN7sZc0K3xKsOvWHWhBqzSXY73xRJzIJZko7FJ7HHVPUeo31FFHBwSSdNDhtxRRT6UbSveCm4LQe+HwXPieifvNHrt5ZBHYjpq5ffCZYpirr4czzdNtOZWfCPNKid+VaOqseeM+Y768irXROEVVkdztx+x5eC9dEHjFH4JWJIKcJB5tXASkbqSM+Q1jpVjIyc9/TV1rB3JJHbOrNLq8gb9yfTWRj1GrMc7k7Y6A6uqPkdwNcr1WXj8Ct/w1grBAGdz31lun4ckdO2dYjh3101cuXreCrcem2sltOQe+sZjdfXWUkJSs/ENvPQTdDVdSnJGvXeYkHtjVAXvsrXqlHO51yulaWrZQx221SFEA/DnbGgnKyOmvEEZ+0SderxABzzbDGqV+qtClFIwOp6nW5s20rjvGrCm27THpz23OsbNtA91qOyR8/pnXL3tjaXPNgF6AXZBaJIUpYQlJUpRwlIGST2A89Oy0LLovDahsX3xOjpdnLAco9u7eI+sbhboPQDyOw75OBq+w/Y/BRpRjuxbuv8ASCOfrDpyvTzUP+b+HS8cg33xLlVu6HWZVadgteNNfBGGkbkIQn0GSEpHQE6q5JnVgyOCLedC7kL6A8dTuTDWCI8XcOCxOIF51u+Lldrlckc7ivhZZRs3HR2QgeXr1J3Oun/Z9rsJ7gdHfSeb9CNvtym0/aBRzODb1Sdtcfpxy+eRnUn4e3zXbHqjkyjuNrZkJ8OXEfTzMyUfsqH1O43GdRbX2S2rpBDELYSCBpysu6SqdFIXHep/WLx4sXVYNZvSDWY9Mt2NIEZ6NFWlt0BWMAHHMdlAE5BOdhqA8Oi7Fl1SuLQVRabTXwtR+8482plpv1UpS/wSo9tXZc6wZLjr7VNuanNOK8RdPjzWVsA+SVrTzAeWUkjz1lS6mTTIjUWlN0+H4vNTKUyVOLfePwh51R+JxwjYdABskDOpaeBsMbo2MDQeQGXA8TzTdNA+slxOd1W5k8Pe4K1bNBqc+fDtOiNB2uVYgPL+7GZxuSewAyT/AOmusJz9tcFeERWEj3OmM8raTsubJV0H8S1bnySD2GtZwD4cN2Hb0iu3CpoXBPa8Wc84oBMRofF4WegAAyo+Y8hrl/2l+Ki+Il2+7U1xabepilIhJO3jq6KfUPNXQA9E47k6XbG7aVR0Y+Rup4+9ByzXW0K0NFm5AZNHL3mUubrrtRuW459eqz3jTZzynnldsnsPIAYAHYAa1ejRrWtaGgAaLNE3NyjRo0a9XiNGjRoQjRo0aELa2pXqhbdcj1emu8jzJ3SfsuJPVCh3BGup7fqlA4h2cpZaS/FkJ8OTGUr42HBvjPZQ6pV9fMa5D1IrAu6p2fXE1GArnbVhMiOo/A+jPQ+R8j2P1zU7U2b8U3GzJ40+32TtHVmA2d8pTBu23ZVBlIoNacU5CcJNMqXLgEfsK8lDbI/ywdRKbCfgSVR5SFIWOhzsseY9NdGUqdbXEW0FEJEuDIHK8yo4dYc8v3VjsRsfUHSsvW3JNuKTTa4Fy6OtXLAqiU/E2eyF+Sh5dD2yOlXR1xceikFnjUcf55d4WmcyKtjDZHWP6Xeh5cCqODPDuTfdfc8daodCgYdqUwnlCEdeRJO3MQD8hknUru6su8Wr4pPDmy2jBtSmKCWfDGEFtGypCh5AbJB7nPU6W/6VuO3KTUaJGqj7dIqqQJCGlZakgbj5HbBx1G241LaRdVAs7gwqLbEzx7tuFRaqTwQUqgspOOQE+YOxHUknsNeVUMzpOmHWOjODbjNx7P41VZ0Rp3GKUWtrz7FuvaQotnU62LVn2pAYZbcL0b3hvYyG2hjmV2UebJ5upzqB02XfPDGrwqkz77RHpzCZLKVgeHJaPTmT0V8juPTTzYtCmu2lYNXuYpbty2aEZ8zmGzziuUtt475IyR32HfSxg8S6lcXF5+qS7YgXCir4p0amyk5DTClDCWz0SrG5OD30ls6pe6nMQbja3FiJ35mwuctMyvaiNuPEDhJtay239IeFnE5JTdkEWZcjnWrQ05ivq83E9vr/AM2o1eXB277fjGo09lq4qQRzInUo+Kkp8ykfEPpkeupVxS4XWDHqlWj21dcOlVKnsGTJpM10qb5eXmw2s75x934uo6agtvTeItgwIlbpaqpSIE1CX2V8hMZ5J6Eg5T+ODpiklBYHUb7A/ofe3cdfC4Ucjc8MgvzHr7CiCAU8zagUqTsoKGMaqUoEkfhputcXLauZCWOJNg06pLxhVRpv6iR8+u//ADapVaPBS4iTbnEKZQX1fZi1mOSkHy59tvqdO/1B0f8A3xlvMdYeIz8QoDE0/I4JPrPwnWI8oZH4acUr2f7yfbU5b1St24GD9lUSoAFQ+Sv9dRyfwR4sRSQ5ZE9aR3ZcbcH+E6mZtKkfpKPG31UL4ZAbYVAGVAK1lpJ5iSSfLOpIOFnEhtWF2NXRv2iKP8hrOh8JuJj55WrHrOT+2zyfzxqX4unH/wAg8QhsT+CiKFJ3zygZ/Z1S4oZODpnQOAXFSUMuW41CR3XKmtoA/Ak6y3eDNMog5r54lW5RUfeZjLMl76Db+R1Adp0gNsdzwGf0uu2wSO3JPEq+71+etra9uV+55oiUCjzai8Tv4DRKU+qlfZSPmdMpmrcAbVVmnUiuXrORuHJ6vAi5/h2z9QdYNz8dLxqkD9FUT3G16UNkxqU2G1cvlz9fwxrw1VRLlDERzdl5anyR0cbfnd4LaQ+GNq2W23UOLNysNuY5m6FTF+JJdHktQ+yPlgfva1l6cZJkylm2bFpLNnW4nKfCi4Eh8dMrcG4z6b+ZOtHSOF983Paz94U2mGfGKlfEXwqRIwSFFKTlSsHrnfyzrd8OrVot2cLLopkemhu9KMv35txXN4jzKerfKemPiBGOvLpN5p2/mzv6QtIBG5t8r2v5m5U4Dj1WDDcd5VrhVwjeve15tbFxQadySDEisupKlOyMAhKz90HO2MkntrEs2t3Vwa4iFU2C+w6ghqfBWfgksk9UnorzSod/rqQezo25dFAvGwEvCO5UoSJkNxRP6p9tQwoY3GMoO2+2ppUK5wzvCFE4e3Zcrs+qxGy21cymUtIS+DgpCz1G2CVfCrHXO+laislbUSwTNxs3gDMNI1y7wd+VwpIoGGJr2mzvqeCifFXhma3PgXfw0hqqVGuBwcseOj/ZX1E5SR91Gc5z9kgjpjUL4pWVEsebBpSrjh1SrKjlVSjR0nlhO52RzdFZHyOQdsEay6Rfly8PkVq17VuCPMgyXeREthCiCroXGebdJUNjsfMdjrRQoAiyW5VTZcnVOU5mPBTla3FqPVeMkknt/PT9IyoisHvuwfLxcN2K+lv9qSCjFUSQMI3k6D79isUuExDjoqVUSpSFf7NGx8Tyu23lrpz2e+FUmE+3fN4xv/fTw5oEJaf9iQeiiOzhHQfdz5navgZwXdpk1m8b4bRIreyoUDGW4I7EjoXPTon1PSIe1Hx5RFRLsiyJoVJVlqp1NleQ2NwplpQ+92UsdOg3yRxI6Ssf0UXeeX2+vYp6qsjhi6KLJg8SeJ95LTe1txnRUVyLAtSWFQkK5KrMaVs+oH+wQR1QCPiP3iMdAc8yaNGtDS0rKaMRs/2s1LK6R2Io0aNGmVGjRo0aEI0aNGhCNGjRoQjRo0aELfWPdlXtGspqNKexnCXmV7tvI/ZUP5HqO2uo7Hu63eINBebbbacKkBM2nSMKUgeo+8nPRQ/I64+1mUaqVCj1Fmo0yW7ElMqyh1tWCP8AUeh2OqvaOy46sYhk8aH7pylrHQGxzan3evDuo2+3IlUFpyr0BWVPQF/E/HHcp/aSPMbjuO+l8/Rm3oqpVHdMpgbrYJ/WtHyx3Gmrwr40U2t+FTbkU1TKnkJRIzysPH5/7tXodvIjpqT3pw3pdcdXVKS6KLWj8Qksp/VPH/iIHn+0PqDqjbVzUj+iqRY8eP37RnxWkhnhqY8MgxN8x2H0OSVF6cUK1dFh0e0ZDLUSJTEpS6plRBklAw3zg9OUDp3O+2NSn2eaVBoFDr3FmttoVFo7So9NbXt4sgjfHrulI/iPlqFXhQ5dJlpjXfS1wHVnDVSjDmYe+o2+h3+WtDMgViNTlssSXZVKcWHCGHCW1KGcKUjPUZO+NMmlilpuhhIa1xztvBOdjxPkl5KGRr+liPSAeI7Qsu34tSv/AIhx4kpxTk6tTcvudeXmUVLV8gnP0A10ZxZq3Eu3agmTZNPhVC0KfCTGkRQhuQgeGDz+Ij7ScAAbdhvpLezvddq2fe7tXuVMsf1ZTMV9hnxEsLUfiWoZz0GNs9TrOva2ZVCotQuq1eIsSt0epSC3L8CQpmQsvEkpcaz8Wd89NtKV0RkrGsIAa0WAIJBJ1zGhAAslIXYISd514hZFg0Og39PvC8boi/oSi0+Ol/waUA2hpZ3wkEHOyScdyrWnvDh/TG7MXfFl15ys0Bt0MyW5LHhSIqyQMKHQjcb+o66nVty6BY3s2Q5Fy0h2qRroqKi9GafLK1MjooKG+wbBx66w/aCnMWfa0CwrTpzEG3KvFRVC/wCIpb75JzhfN03CfPOANtQw1E5q8MRIbisBlhwtHW53XZjYIbu1tc8bnRLKdZN1UazYN6qjORqRN5fBkx5AChzE8vMEnmTnB669p9y8SIFFVWINeulqlod8D3tMp0spc/Y5icZ9NdFSBDk0aicHJ6kNpqdpJWypX3JKCCn67E/TSquhmTQvZZpNEmJUzJmXC+t5s9ctlwEfikamptpmos2RgJLgB/ab5+RXMlL0YLmuNgPNRukcR+Ls9S2qddFzzVNgFYjlTpSM7E4ScaxpHEriK+lSH70r+RspIlqQQe4wMaZXByrI4Z8Jot2vgB+4q6xGTkdIraiFqH+M/hqLcU7UYg+0C7R1gIgVWoMPtlOw8J9Y5sfUrGpY56d1Q+MwgNF7Gwzw2xbt11wYpBG12I3ProsC3rV4sX5DMuE3X6lDJx48qcpLSvkVqAV9M68tvhTX6zd9ZtaQ/Ep1WpMMyn2XVc5cGAQlJRkEnKe/fUn9qG4aw3fn9E4suRT6JSozKI0RhZbQrmRnmIHXyHljWi9nKtKpXGqkPPvLUmcFw3FOKKirnT8OSf3kp0NmqXUjqlmFow3AAz45m9tOS8LYhKIzcm6xOCdl0u551YrNwOPpoNvxDKmttHlce64bB7Z5Tk/+upfZFx8M71q7dn1PhxTrfjTj4NPnxHz47bh+zzqIG589xnY6zeFrlJtvipffDatuiLCrynYrLijgBWVFAye5S5t6geetJbfA2/oPEGIxNgpj0qDKQ+5VS6kM+EhQVzg5zkgdD0PXUE80cz5OmeW9UFmZG7UZ5m/apY2uYGhgvmbqW8HW6pat1XVwflVh2NLWVSaRLBwA8lIUCAdsKTyqKeh5VDWVYd723XL9Yk3DHYtK/IL6ocmQkcsWopzyracz0UcbZ6EDBPTS14w3w1M47O3bbb/M3T3WUxnh9l0tAAq/hJyPUajfEav/ANPL4m12DREwlzCnmjtLKwVAYK1HYZOBntrhuynVP5suRe0EkZEO0ItvBGo4hSMnd8kYuQchy/hT2tvReD3tGrqsUCRSzzvmNGcSVhp5KstHskhQ6HtjSskIfr1dqMunQBGZkSXH/C5stsJUoqwVd8Z1cRToUJ0Kq8hT8lwgJiRzzrWewJ06eG3Ay7buQxIuVCrUtzZSYbacSpA+X3AfNX4atY2tgAcTd1gL8bct/b5qb4SOPOqNs74Rr3nd9UtLMoFSqlbRRLPgGs1tY/WycDwIqe6ieiQPM/n011Twh4RUXh+wuvVqU1Urg8MrkVB4hLUZOPi8Pm+yAOqzv8hrc1Cdw44JWWlK/daNB6tstjnkzFjyH2nFep2Hcga4+468dri4jOuUyKF0i3Ar4ILa8rfx0U8ofaPflHwj1O+vGQS1ZsMm8ff00S1XtHqhgyaNGjT3zKYHtHe0WakiVafD6UtuErLUyrIylT46FDPdKPNfVXbA3PMOjRq8p6eOnZhYFRSSOkN3I0aNGp1wjRo0aEI0aNGhCNGjRoQjRo0aEI0aNGhCNGjRoQjTF4bcXLjtENwnlfpSlJ291fWeZsf8NfVPy3HppdaNQzQRztwSC4XccjoziabFdn2Xf1n33CVCjSGFuupw9TZyE86vTlOUrHqnP01prj4PQlvOTrQqTtClK3MZeXIqj5Y+0j8xrkttam1haFFKknIIOCD56Z1j8b7xt4Nx5zyK5CTgeHMJ8RI8kuD4vx5tZ+XYk0BL6R/cfdj3+Kt6faguOkFjxC3N02tXKSFqum1XUtJ61KnHnbPqSnp9caiyaVFfVz0qpNSCfuO/Av5eun9ZvHOx62EtTZTtDkqGCiYP1Z+TidsfxY1JKrYNhXax78ulQX/EGRMp7gQT68zfwn6g6V/qE1OcNRGR2aefoVcfFR1Q64D/ACPiPULme4p90TqLApFZdmvwKalSIbS08yGUqABCSB6DrrP4iX4u9FUD36nsxv0PCTCUWXCfGQCN8H7JwOmm5UOCUpkFVt3hJYHZmcyHE48uZP8ApqK1fhhxAjhXj0Cj1xA6KjOpCz9FYOpo6ukeWuFgRe27XXlmo30dK8dV7m9ov5jNaLidxHarfFGm3fb7EiMimNR0xkSMBQLZJUDykjByR8tb72lr4tS8Kbbke1pjaghb8iUzyKR4DjnLsrIx1KtxqGVW2Z8LIqfDyvQ/NTTS1J/IY1onotCbUQ8xWIhHUOMH/MakhoabFE9l/wAvIZg+KjfRuc1zRM3rcbj6hOC/uK7lrRLdtXh5U6ROplOpbbch8x0SELe3zjmGxGCTj9rWBxpuii3fZlo3ZEq0JN0RkeBUIjRw62oHmC+XsAtOR/GNKpLVvDf9IzU+hY/8tVtooe4RMqDvolj/AMtcxbKgicx7QcTSc95ve9/FDqOZ9wZGWP8A5JvV69eF/EmnwJV+ir0G4IbQZclU5oOIfSPQg7ZJIBGRk7kaX91VGzqRdVFqPD8VZxinKbeedqBCVPuoc5gQB9kEDHQfLWDAp0GSQmJQLhqCj2bYVv8AgNSmkcObyqBH6M4aymkncOzj4Y+vORrqKngpjYOOHPqki2fmg0QdnJK3tAJP0UY4l3W5f18Sriao6YK5KUAsMKU5ulPLnmwNyAPw1S6q75tMEOo1qpN08JADUuest48uQq3+Wm/RuA/ESaE/pCt0SgsnYojJLywPoAPz1PLZ9nGzYziXq/NqtxyBuUvO+E0T/Cjf89d9PDGxrGDJum+3ebIEdHGS44nn/EepXMFKptLclNwojU64ZytkR4jZIz9Mk6b1mcC7+uJtBq6o1nUpW/goAckqH8I6H5kfLTvn3Lwp4WQVRlzaDQeUbxYiQqQv5oRlZ+uk1xA9rVCUuRbFoBKtwJ1T/mllJ/6lfTXbBPObtHefdvJRzbVLGlkdmDgPU6+adFlcNuHHCymLrHhxWXGU5frFUdSVj5KVhKPknB+elbxe9q2mQUvUzh3FFRlbpNUltkMIPm22d1n1Vgeh1y7fF8XXes/32565LqTiTltDisNteiEDCU/Qajmn4dntb1pDcqjlqnO0W1um465dFZerFwVOTUpz323n18xx5DslI7AYA1qtGjVgAALBK6o0aNGvUI0aNGhCNGjRoQjRo0aEI0aNGhCNGjRoQjRo0aEI0aNGhCNGjRoQjRo0aEI1saJXKzRJHvFHqkynu5zzR3lNk/PB3+utdo14WhwsV6CRmE17e9oDiFTAlEuVCqzY7TI45sfxI5T+OdT+i+0/GICazaTiPNcOYD/hWP8APXNOjSEmyqSTVgHZl9EyytnZo5djUn2jeHkhIMhVZgE9Q5ECgPqhR1vYvHDhZKHxXQ0nPZ+G8P5o1w5o0qdg0x0JHvsUw2lKNbLu9HFfhOrc3TRd/NhX/g1UeMXCaMCRdVLGP+yjOE/kjXB+T5nRk+Z14NgwD9R8vsj+oycAu5ZPtE8LIqSG67NkkdmIDu//ADBI1Gqt7VVnMcwptv1ucsdC6W2En81H8tcfaNTs2RTt4nvUbq6Urom4PavumQkooduUmmg9FvrXJWPzSn8jpZXXxg4kXMhbVUuyoCOrqxGUI7ePIpbxkfPOoHo05HSQx/K0KB00jtSvVKUpRUokk7knvrzRo0wokaNGjQhGjRo0IRo0aNCEaNGjQhGjRo0IRo0aNCF//9k=';
+
+/* inject logo into all spots */
+['splash-logo','hdr-logo-img','hero-logo-img','bio-logo-img','mani-logo-img','ft-logo-img']
+  .forEach(id => { const el=document.getElementById(id); if(el) el.src=LOGO_B64; });
+
+/* ── SPLASH ── */
+window.addEventListener('DOMContentLoaded', () => {
+  const prog = document.getElementById('splash-prog');
+  const splash = document.getElementById('splash');
+  /* start progress bar */
+  requestAnimationFrame(() => { prog.style.width = '100%'; });
+  /* fade out after fonts + assets loaded */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      splash.classList.add('fade');
+      setTimeout(() => splash.classList.add('gone'), 950);
+    }, 400);
+  });
+  /* fallback if load fires late */
+  setTimeout(() => {
+    splash.classList.add('fade');
+    setTimeout(() => splash.classList.add('gone'), 950);
+  }, 3200);
+});
+
+/* ── NAV ── */
+let navOpen = false;
+function toggleNav() {
+  navOpen = !navOpen;
+  document.getElementById('nav').classList.toggle('open', navOpen);
+  document.getElementById('menu-btn').textContent = navOpen ? '✕  Close' : '☰  Index';
+}
+function tCat(id) {
+  document.querySelectorAll('.nc').forEach(c => { if (c.id !== id) c.classList.remove('open'); });
+  document.getElementById(id).classList.toggle('open');
+}
+function goS(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const was = navOpen;
+  if (navOpen) toggleNav();
+  setTimeout(() => {
+    const hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'));
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - hh - 4, behavior: 'smooth' });
+  }, was ? 380 : 0);
+}
+function goTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* close nav on outside click/tap */
+document.addEventListener('click', e => {
+  const n = document.getElementById('nav');
+  const b = document.getElementById('menu-btn');
+  if (navOpen && !n.contains(e.target) && !b.contains(e.target)) {
+    navOpen = false; n.classList.remove('open'); b.textContent = '☰  Index';
+  }
+});
+
+/* ── TECHNIQUES (from official dossier) ── */
+const TECH = [
+  {
+    id:'DT-01', zh:'龙地拳', en:'Long Di Quan — Dragon Earth Fist',
+    cat:'Dǎ (Strike) · Horizontal · Earth Plane',
+    bio:'Devastating horizontal strike executed from guard position with complete hip rotation. The fist travels in a trajectory parallel to the ground — symbolising terrestrial stability — generating force via the kinetic chain feet-knees-hips-spine-shoulder-elbow-fist. The rear hand remains retracted at the hip simulating a prior grip that amplifies power via counter-tension. The final impact is produced with Fajin — the explosive emission of energy from the Dan Tian.',
+    app:'Full face, solar plexus, sternum, stomach pit, genitals, neck. In perpendicular position to the adversary: floating ribs. In posterior position: nape and cervical spine. Can be preceded by a kick to the solar plexus to open the guard, followed by a knee to the genitals.'
+  },
+  {
+    id:'DT-02', zh:'龙山爪', en:'Long Shan Zhao — Dragon Extends the Claw',
+    cat:'Nǎ (Control) · Vital Points · Penetrating Strike',
+    bio:'Penetrating attack with fingers in claw or lance formation, targeting soft zones of maximum neurological vulnerability. The technique operates in two phases: first a distraction/control phase (the front hand creates a visual threat), then a definitive strike phase (the rear hand executes the real attack exploiting the opening created). The extension movement generates an energetic continuation from the fingertips that, according to the YANGYIQUAN, penetrates the adversary\'s energetic field before physical contact.',
+    app:'Eyes (high priority tactic for temporary blindness), throat (potentially lethal), solar plexus, pressure points in the neck. Secondary uses: clothing grab to initiate projection, distance control, initiation of multiple attack sequence.'
+  },
+  {
+    id:'DT-03', zh:'龙天拳', en:'Long Tian Quan — Dragon Celestial Fist',
+    cat:'Dǎ (Strike) · Ascending · Heaven Plane',
+    bio:'Ascending vertical strike for knockout — targeting the chin with maximum upward force. Maximum power is generated via complete Fajin from the feet: the wave of force is born in the Earth (Dì Cí), ascends through feet, knees and hips, is amplified in the Dan Tian, and is released through the fist at the moment of maximum muscular tension. The Shang Dan Tian (Third Eye) is evoked for maximum spiritual force.',
+    app:'Chin and mandible (knockout via mandibular nerve compression), solar plexus (ascending strike), genitals (ascending trajectory from low position), sternum, forehead. The rear arm simulates a prior grip that maximises hip rotation and impact power.'
+  },
+  {
+    id:'DT-04', zh:'龙尾鞭', en:'Long Wei Bian — Dragon Tail Whip',
+    cat:'Dǎ (Strike) · Rotary/Solar — Dual Phase Block & Counter',
+    bio:'ROTARY SOLAR STRIKE — dual technique of block and counterattack imitating the movement of a dragon\'s tail: rises to block and discharges downward to attack. The ascending phase intercepts any incoming attack (fist or kick) with the forearm, wrist or back of the hand. The descending phase — the real whip — generates a devastating impact via the centrifugal acceleration of the arm from the shoulder. The final crack of the "whip" can be executed with the forearm, hand edge or hammer knuckles. THIS IS A ROTARY STRIKE — NOT AN INSIDE KICK.',
+    app:'Ascending phase (defence): interception of direct and circular punches, front and lateral kicks. Descending phase (attack): neck (with forearm or hand edge), clavicle, cervical spine, shoulder. Chaining: can follow with finger penetration to throat or eyes, or headbutt if distance is optimal.'
+  },
+  {
+    id:'DT-05', zh:'龙碎角', en:'Long Sui Jiao — Dragon Breaks the Horn',
+    cat:'Dǎ (Strike) · Diagonal Cross · Knockout',
+    bio:'High-power cross attack directed with precision at the mandibular angle or chin in diagonal. The impact on the maxilla activates the pressure receptors of the mandibular nerve, causing a neurological short-circuit that produces severe stunting, loss of equilibrium and, in the optimal case, momentary unconsciousness (knockout). The technique exploits complete hip rotation and full body weight to maximise energy transfer to the point of impact.',
+    app:'Mandible and chin (primary target for knockout), temple (high danger), floating ribs. From the resulting position, the preferred chaining is: bilateral grip of ears (disorients and positions for knee to skull) or knee to genitals with head traction towards the knee strike.'
+  },
+  {
+    id:'DT-06', zh:'龙展翼', en:'Long Zhan Yi — Dragon Opens the Wings',
+    cat:'Dǎ (Strike) · Bilateral Expansion · Supreme Technique',
+    bio:'Explosive thoracic expansion with both arms opening simultaneously towards the sides in a circular ascending trajectory, synchronised with a deep and powerful inspiration from the Dan Tian. The opening generates a spherical protection field around the body, toppling or redirecting any attempt at grab or clinch. The subsequent closure — arms discharge downward and inward — produces the impact: palms strike the adversary\'s ears, forearms strike the ribs, or hands converge on the temples. All nine Nei Gong powers activate simultaneously.',
+    app:'Bilateral ears (eardrum rupture, severe disorientation, possible unconsciousness), ribs (bilateral simultaneous impact with forearms), temples (high-danger convergent strike). Defensive use: disarticulation of clinch and grabs. The voice — Kiai — can be added at the moment of opening to amplify the paralysing psychological effect.'
+  },
+];
+
+/* ── RENDER TECHNIQUES ── */
+const grid = document.getElementById('tc-grid');
+TECH.forEach(t => {
+  const d = document.createElement('div');
+  d.className = 'tc';
+  d.setAttribute('role','button');
+  d.setAttribute('tabindex','0');
+  d.setAttribute('aria-label', t.en);
+  d.innerHTML = `<div class="tc-id">${t.id}</div><div class="tc-en">${t.en.split('—')[0].trim()}</div><div class="tc-zh">${t.zh}</div><div class="tc-cat">${t.cat}</div>`;
+  d.onclick = () => oModal(t);
+  d.onkeydown = e => { if(e.key==='Enter'||e.key===' ') oModal(t); };
+  grid.appendChild(d);
+});
+
+/* ── MODAL ── */
+function oModal(t) {
+  document.getElementById('m-id').textContent = t.id;
+  document.getElementById('m-zh').textContent = t.zh;
+  document.getElementById('m-en').textContent = t.en;
+  document.getElementById('m-cat').textContent = t.cat;
+  document.getElementById('m-bio').textContent = t.bio;
+  document.getElementById('m-app').textContent = t.app;
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function cModal(e, force) {
+  if (force || !e || e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cModal(null, 1); });
+
+/* ── REVEAL ON SCROLL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); obs.unobserve(en.target); } });
+}, { threshold: 0.06, rootMargin: '0px 0px -44px 0px' });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
